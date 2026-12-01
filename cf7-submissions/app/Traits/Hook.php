@@ -1,0 +1,71 @@
+<?php
+namespace CF7_Submissions\Traits;
+
+defined( 'ABSPATH' ) || exit;
+
+trait Hook {
+
+	/**
+	 * Registers an action hook.
+	 *
+	 * @param string   $tag The name of the action.
+	 * @param callable $callback The callback function.
+	 * @param int      $priority The order of execution. Default is 10.
+	 * @param int      $accepted_args The number of accepted arguments. Default is 1.
+	 */
+	public function add_action( $tag, $callback, $priority = 10, $accepted_args = 1 ) {
+		if ( is_callable( $callback ) ) {
+			add_action( $tag, $callback, $priority, $accepted_args );
+		}
+	}
+
+	/**
+	 * Convenience wrapper for add_action.
+	 *
+	 * @param string   $tag The name of the action.
+	 * @param callable $callback The callback function.
+	 * @param int      $priority The order of execution. Default is 10.
+	 * @param int      $accepted_args The number of accepted arguments. Default is 1.
+	 */
+	public function action( $tag, $callback, $priority = 10, $accepted_args = 1 ) {
+		$this->add_action( $tag, $callback, $priority, $accepted_args );
+	}
+
+	/**
+	 * Registers a filter hook.
+	 *
+	 * @param string   $tag The name of the filter.
+	 * @param callable $callback The callback function.
+	 * @param int      $priority The order of execution. Default is 10.
+	 * @param int      $accepted_args The number of accepted arguments. Default is 1.
+	 */
+	public function add_filter( $tag, $callback, $priority = 10, $accepted_args = 1 ) {
+		if ( is_callable( $callback ) ) {
+			add_filter( $tag, $callback, $priority, $accepted_args );
+		}
+	}
+
+	/**
+	 * Convenience wrapper for add_filter.
+	 *
+	 * @param string   $tag The name of the filter.
+	 * @param callable $callback The callback function.
+	 * @param int      $priority The order of execution. Default is 10.
+	 * @param int      $accepted_args The number of accepted arguments. Default is 1.
+	 */
+	public function filter( $tag, $callback, $priority = 10, $accepted_args = 1 ) {
+		$this->add_filter( $tag, $callback, $priority, $accepted_args );
+	}
+
+	/**
+	 * Registers an AJAX action for logged-in users.
+	 *
+	 * @param string   $action The AJAX action.
+	 * @param callable $callback The callback function.
+	 */
+	public function ajax_priv( $action, $callback ) {
+		if ( is_callable( $callback ) ) {
+			add_action( 'wp_ajax_' . $action, $callback );
+		}
+	}
+}

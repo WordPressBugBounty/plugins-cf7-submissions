@@ -6,5 +6,5 @@ $vendorDir = dirname(__DIR__);
 $baseDir = dirname($vendorDir);
 
 return array(
-    '3643df700757a247351b378bc7c3ac76' => $baseDir . '/inc/functions.php',
+    '30124e3481677360c3dbe7792186ebe9' => $baseDir . '/app/Helpers/functions.php',
 );

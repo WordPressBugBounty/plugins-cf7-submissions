@@ -1,14 +1,7 @@
 <?php
-use Codexpert\Plugin\Table;
-use Codexpert\CF7_Submissions\Helper;
-use Codexpert\CF7_Submissions\Database;
+use CF7_Submissions\Models\Database;
 
-/**
- * if accessed directly, exit.
- */
-if ( ! defined( 'ABSPATH' ) ) {
-	exit;
-}
+defined( 'ABSPATH' ) || exit;
 
 if(
 	! isset( $_REQUEST['cf7sub_nonce'] )
@@ -17,23 +10,24 @@ if(
 	|| '' == ( $submission_id = (int) sanitize_text_field( $_GET['view'] ) )
 ) return;
 
-$db = new Database;
-
 $cf7sub_nonce = wp_create_nonce( 'cf7-submissions' );
 
-// mark it as seen
-$db->update( 'submissions', [ 'seen' => 1 ], [ 'id' => $submission_id ] );
+$submissions_db = new Database( 'submissions' );
 
-// fetch submission data
-$submissions = $db->list( 'submissions', '*', [ 'id' => $submission_id ] );
+// Mark it as seen.
+$submissions_db->update_row( $submission_id, array( 'seen' => 1 ) );
 
-if( count( $submissions ) <= 0 ) return;
+$submission = $submissions_db->get_by_id( $submission_id );
 
-$submission	= $submissions[0];
-$fields		= $db->list( 'submission_data', 'field, value', [ 'submission_id' => $submission_id ] );
-$_files		= $db->list( 'submission_files', 'id, field, name, path, type, size', [ 'submission_id' => $submission_id ] );
+if ( ! $submission ) {
+	return;
+}
 
-$files = [];
+$submission = (array) $submission;
+$fields     = array_map( function ( $row ) { return (array) $row; }, ( new Database( 'submission_data' ) )->get_rows( array( array( 'submission_id' => $submission_id ) ), 0, 0, 'ASC' ) );
+$_files     = array_map( function ( $row ) { return (array) $row; }, ( new Database( 'submission_files' ) )->get_rows( array( array( 'submission_id' => $submission_id ) ), 0, 0, 'ASC' ) );
+
+$files = array();
 foreach ( $_files as $row ) {
 	$files[ $row['field'] ][] = $row;
 }
@@ -51,23 +45,25 @@ $admin_url = admin_url( 'admin.php' );
 			</div>
 			<div class="inside">
 				<?php if( ! empty( $fields ) ) : ?>
-				<table class="cf7s-table widefat striped">
+				<table class="cf7s-table cf7s-fields-table widefat striped">
 					<thead>
 						<tr>
-							<th><?php esc_html_e( 'Field', 'cf7-submissions' ); ?></th>
-							<th><?php esc_html_e( 'Value', 'cf7-submissions' ); ?></th>
+							<th class="cf7s-field-name"><?php esc_html_e( 'Field', 'cf7-submissions' ); ?></th>
+							<th class="cf7s-field-value"><?php esc_html_e( 'Value', 'cf7-submissions' ); ?></th>
 						</tr>
 					</thead>
 					<tbody>
 						<?php
 						foreach ( $fields as $row ) {
+							$value = trim( (string) $row['value'] );
 							printf(
 								'<tr>
-									<td>%1$s</td>
-									<td>%2$s</td>
+									<th scope="row" class="cf7s-field-name">%1$s</th>
+									<td class="cf7s-field-value%3$s">%2$s</td>
 								</tr>',
 								esc_html( $row['field'] ),
-								wpautop( esc_html( $row['value'] ) ),
+								'' === $value ? '&mdash;' : wpautop( esc_html( $value ) ),
+								'' === $value ? ' is-empty' : ''
 							);
 						}
 						?>
@@ -179,13 +175,14 @@ $admin_url = admin_url( 'admin.php' );
 				<p>
 					<span class="dashicons dashicons-businessman"></span>
 					<label><?php esc_html_e( 'User:', 'cf7-submissions' ); ?></label>
-					<?php if( $submission['user_id'] == 0 ) {
+					<?php $user_data = $submission['user_id'] == 0 ? false : get_userdata( $submission['user_id'] );
+					if( $submission['user_id'] == 0 ) {
 						esc_html_e( 'Guest', 'cf7-submissions' );
 					}
 					else {
 						printf(
 							'<a href="%2$s">%1$s</a>',
-							esc_html( get_userdata( $submission['user_id'] )->display_name ),
+							$user_data ? esc_html( $user_data->display_name ) : esc_html__( 'Deleted User', 'cf7-submissions' ),
 							esc_url( add_query_arg( [ 'page' => 'cf7-submissions', 'user' => $submission['user_id'], 'cf7sub_nonce' => $cf7sub_nonce ], $admin_url ) )
 						);
 					} ?>
@@ -226,6 +223,7 @@ $admin_url = admin_url( 'admin.php' );
 			<form id="cf7s-contact-form">
 				<?php wp_nonce_field( 'cf7-submissions', 'cf7sub_nonce' ); ?>
 				<input type="hidden" name="action" value="cf7s-contact">
+				<input type="hidden" name="submission_id" value="<?php echo esc_attr( $submission_id ); ?>">
 				<div class="postbox-header">
 					<h2 class="hndle"><?php esc_html_e( 'Contact Sender', 'cf7-submissions' ); ?></h2>
 				</div>
@@ -237,8 +235,8 @@ $admin_url = admin_url( 'admin.php' );
 							foreach ( $emails as $field => $email ) {
 								printf(
 									'<option value="%2$s">%1$s &lt;%2$s&gt;</option>',
-									esc_attr( $field ),
-									esc_html( $email )
+									esc_html( $field ),
+									esc_attr( $email )
 								);
 							}
 							?>

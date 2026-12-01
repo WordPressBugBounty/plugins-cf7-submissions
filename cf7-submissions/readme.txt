@@ -3,79 +3,139 @@ Contributors: pluggable, codexpert, mukto90
 Donate link: https://pluggable.io/plugin/cf7-submissions
 Tags: contact form, contact form 7, contact form 7 submissions, contact form 7 entries, contact form 7 messages
 Requires at least: 6.0
-Tested up to: 6.9
-Stable tag: 0.27
+Tested up to: 7.0
+Stable tag: 0.50
 Requires PHP: 7.4
 License: GPLv2 or later
 License URI: https://www.gnu.org/licenses/gpl-2.0.html
 
-Securely Store and Manage CF7 Submissions Hassle-Free
+Save every Contact Form 7 (CF7) submission and file upload to your database. Filter, read, reply and download, even when emails fail.
 
 == Description ==
 
-Introducing CF7 Submissions: Securely Store and Manage User Submissions Hassle-Free!
+**Contact Form 7 not sending email? Your messages are still safe.**
 
-Are you tired of losing valuable user submissions due to deleted or misplaced emails? We understand the frustration, and that's why we've developed CF7 Submissions, the ultimate plugin designed to store and manage all your CF7 Submissions and files directly in your WordPress database.
+Contact Form 7 is one of the most popular form plugins for WordPress, but it does not keep a copy of what your visitors send. Each submission goes out as an email, and then it is gone. If that email fails to send, bounces, lands in spam or gets deleted, the lead is lost for good.
 
-Say goodbye to the worry of losing important user responses. With this amazing plugin, every submission is securely stored and easily accessible from the convenience of your WordPress dashboard.
+CF7 Submissions fixes that. It saves every Contact Form 7 entry, along with any uploaded files, to your WordPress database right after the form is submitted, whether the notification email goes out or not. You can then view, filter, reply to and manage every message from your dashboard.
 
-### Key Features of CF7 Submissions:
+No setup and no per-form settings. Activate the plugin and every CF7 form on your site starts saving its entries automatically.
 
-**Seamless Integration:** it effortlessly integrates with Contact Form 7, ensuring a smooth transition to secure submission storage. Simply activate the plugin, and it's ready to safeguard your valuable data.
+### Why Save Contact Form 7 Submissions?
 
-**Reliable Database Storage:** No more relying solely on emails for critical submissions. CF7 Submissions securely stores all user responses, including any attached files, directly within your WordPress database. Rest assured that nothing will get lost or accidentally deleted.
+* **Email is not a backup.** Mail servers fail, SMTP gets misconfigured and spam filters hide real inquiries. A stored copy in your database is always there.
+* **Files stay with the message.** Uploaded attachments are kept next to the entry they belong to, not buried in an inbox.
+* **One shared inbox for your admins.** Every administrator sees the same list of entries, with clear read and unread status, so no message is answered twice or missed.
+* **Your data stays on your site.** Entries are stored in your own WordPress database. Submissions are never sent to another server, and no account or API key is needed. See External Services below for the two optional feedback forms.
 
-**Convenient Dashboard Access:** Easily access and manage all your form submissions from your WordPress dashboard. With a few clicks, you can view, search, and organize submissions, saving you time and providing a streamlined workflow.
+### How It Works
 
-**File Attachment Support:** Worried about missing file attachments? CF7 Submissions ensures that all submitted files are securely stored alongside the respective form submissions, allowing you to access and download them whenever needed.
+1. Install and activate Contact Form 7 and CF7 Submissions.
+2. Visitors fill in your forms exactly as before. Contact Form 7 keeps sending its emails as usual.
+3. Each submission, including its uploaded files, is saved to your database.
+4. Open **Contact > Submissions** to read, filter, reply to, download and delete entries.
 
-**Advanced Search and Filtering:** Quickly find specific submissions using powerful search and filtering options. Whether you're searching by specific form, container page or user ID, it makes it effortless to locate the information you need.
+### Key Features
 
-**Read/Unread Status:** Stay organized by marking submissions as read or unread. This feature allows you to prioritize your responses and easily identify which submissions you have already reviewed and which ones require attention.
+**Automatic Contact Form 7 Database Storage**
+Every submission from every CF7 form is saved to dedicated database tables. Entries are stored even when Contact Form 7 fails to send the notification email. Nothing to configure.
 
-**Streamlined Deletion:** Say goodbye to cluttered inboxes and unwanted submissions. It enables you to effortlessly delete unwanted or irrelevant responses directly from your WordPress dashboard. Keep your submission list clean and tidy with just a few clicks.
+**Works With Every Field Type**
+Text, email, phone, textarea, number, date, dropdown, checkbox, radio and file fields are all saved. Fields with several selected options, such as checkboxes and multi-select dropdowns, are saved as a comma-separated list.
 
-**Bulk Actions:** Save time and effort by performing actions on multiple submissions simultaneously. CF7 Submissions allows you to select multiple submissions and apply actions like marking as read, marking as unread, or deleting in one go. Streamline your workflow and boost your productivity.
+**File Upload Storage and Secure Download**
+Files uploaded through your forms are copied to a protected folder and linked to their submission. Fields that accept several files are supported, and files with the same name are renamed so nothing is overwritten. Each entry shows the file name, type and size, with a download link that only administrators can use.
 
-**Respond to Users:** With CF7 Submissions, you can respond to users directly from the dashboard. When you view a form submission, the plugin provides an option to reply to the user's message or inquiry. This allows for efficient communication and quick responses without the need to switch to external email clients.
+**All Entries in Your Dashboard**
+Find the **Submissions** page under the **Contact** menu. The list shows the submission ID, who sent it, the form, the page it came from and the date and time, with sortable columns and pagination.
 
-**User-Friendly Interface:** Our plugin provides a user-friendly and intuitive interface, making it easy for you to navigate through your submissions, mark them accordingly, and delete unwanted entries. Spend less time managing submissions and more time focusing on what matters most.
+**Submission Counts on the Contact Forms Screen**
+The Contact Forms list gets a **Submissions** column that shows how many entries each form has received. Click the count to see only that form's entries.
 
-Don't risk losing valuable user submissions any longer. Experience the peace of mind that comes with CF7 Submissions. Install our plugin today and unlock a new level of reliability and convenience for your contact form management.
+**Filter Submissions**
+Narrow the list with the **form**, **container page**, **user** and **status** (read or unread) dropdowns, or click a form, page or user name in the list to filter by it. All entries from visitors who were not logged in are grouped under **Guest Users**.
 
-Never let important user responses slip through the cracks again. Get CF7 Submissions now and ensure your data is securely stored, easily accessible, and always in your control.
+**Detailed Submission View**
+Open an entry to see every field and value, the uploaded files, and its details: submission ID, form name, the page it was sent from, the user (or Guest), IP address and date and time. Use the **Older Submission** and **Newer Submission** buttons to move through entries without going back to the list.
 
-### [Explore More Plugins](https://profiles.wordpress.org/codexpert/#content-plugins)
+**Read and Unread Status**
+New entries are highlighted in the list. Opening an entry marks it as read automatically, and you can mark it unread again to come back to it later.
 
-Discover our wide range of plugins and extensions that might be just what you're looking for. Check out our other plugins here:
+**Unread Count in the Menu**
+The **Submissions** menu item shows how many unread entries are waiting, so a new message is noticed on any admin screen.
 
-#### [🔥 CoDesigner](https://wordpress.org/plugins/woolementor/)
+**Reply From WordPress**
+Answer a submitter right from the entry screen. CF7 Submissions finds the email addresses entered in the form and lets you pick one or more recipients, then write a subject and message and send it through WordPress. No copy and paste into an email client.
 
-Crafting stunning WooCommerce sites with Elementor has never been easy!  CoDesigner (formerly WooLementor) makes it easy to design beautiful WooCommerce sites with Elementor, even without coding. Its intuitive drag-and-drop interface allows you to customize shop pages, filters, checkout, and more, quickly achieving a professional look. With 94+ widgets, 14+ modules, and 150+ templates, CoDesigner lets you tailor your site to increase engagement, conversions, and customer retention. Its features include AJAX-based filters, customizable email templates, variation swatches, flash sale timers, and a streamlined checkout. Compatible with top WordPress themes, CoDesigner offers comprehensive support and tools to elevate your WooCommerce store.
+**Bulk Actions**
+Select many entries and mark them as read, mark them as unread or delete them in one go.
 
-#### [🔥 ThumbPress](https://wordpress.org/plugins/image-sizes/)
+**Clean Deletion**
+Delete one entry from its screen or many from the list. Deleting a submission also removes its stored data and attached files, after a confirmation prompt, so nothing is left behind on your server.
 
-Meet ThumbPress, the ultimate WordPress image management solution! Effortlessly manage all your images and thumbnails with ThumbPress, the powerful WordPress plugin for image optimization and control. With features like disabling unwanted thumbnail sizes, regenerating thumbnails, limiting image upload size and resolution, and converting images to WebP, ThumbPress keeps your site running fast and saves server space. The Pro version also offers advanced tools to detect large and unused images, compress images, replace images, and even edit them directly on the dashboard. ThumbPress is your all-in-one solution for streamlined, secure, and efficient WordPress image management.
+**Lightweight and Secure**
+Built only for Contact Form 7. Every admin action is checked with a nonce and is limited to administrators, uploaded files are kept in a folder that blocks direct access on Apache servers, and downloads go through a guarded handler. Translation ready.
 
-#### [🔥 WC Affiliate](https://wordpress.org/plugins/wc-affiliate/)
+**For Developers**
+Hook into storage and the admin screens with `cf7sub_submission_stored` and `cf7sub_list_before`. Override the list and single views by copying them to `<your-theme>/cf7-submissions/`. Return `true` from the `cf7-submissions_delete_data_on_uninstall` filter to remove all tables and files when the plugin is deleted.
 
-Looking to launch an affiliate program for your WooCommerce store? WC Affiliate is the perfect solution to get started without a developer! This plugin is designed to seamlessly integrate with WooCommerce, offering features like referral tracking, real-time reporting, unlimited affiliates, and automated payouts through PayPal and Stripe. Customize commissions, build banners, create short links, and enable cross-domain cookie sharing for maximum reach. Translation-ready and user-friendly, WC Affiliate provides a fully customizable dashboard and exportable data. Experience its full potential with a live demo and join a community of users to boost your sales growth!
+### What Gets Saved With Each Submission
 
-#### [🔥 Restrict Elementor Widgets](https://wordpress.org/plugins/restrict-elementor-widgets/)
+* All form field values
+* Uploaded files, with their name, type and size
+* The form that was used
+* The page or post the form was submitted from
+* The logged-in user, or Guest for visitors
+* The visitor's IP address
+* The date and time of the submission
 
-Meet Restrict Elementor Widgets, the Elementor add-on that allows you to control when and where Elementor widgets or sections are displayed based on various conditions. You can choose to show or hide widgets for logged-in or logged-out users, specific user roles, or even certain user IDs. Schedule content for specific dates, times, or based on URL query strings, perfect for targeted displays like affiliate content. For WooCommerce users, you can set visibility based on customer roles, products, or subscription statuses (PRO). Customize restricted content by showing a message, a template, or hiding it entirely.
+Because entries can include personal data, remember to mention it in your site's privacy policy.
 
-#### [🔥 Duplica](https://wordpress.org/plugins/duplica/)
+### Who Is It For?
 
-Duplica lets you duplicate posts, pages, or custom posts to the same or different types, including posts, pages, WooCommerce products, and EDD downloads, with more options coming soon. It copies all post meta data and taxonomy terms as well. Starting with version 0.2, you can also duplicate users along with their data, metadata, and roles.
+* **Small businesses and freelancers** who cannot afford to miss a lead.
+* **Agencies** that manage contact forms on client sites and need a reliable record of every inquiry.
+* **Online stores** that collect quotes, returns or support requests through Contact Form 7.
+* **Recruiters and HR teams** who receive CVs and cover letters as file uploads.
+* **Schools, clinics and event organizers** who collect registrations or bookings through CF7 forms.
+* **Anyone** who has ever lost a CF7 message to a failed, bounced or filtered email.
 
-#### [🔥 CF7 Submissions](https://wordpress.org/plugins/cf7-submissions/)
+### External Services
 
-Meet CF7 Submissions, the essential plugin for securely storing and managing Contact Form 7 submissions right in your WordPress dashboard. Say goodbye to lost or misplaced emails! Each user submission and file attachment is safely saved in your database for easy access anytime. With features like seamless Contact Form 7 integration, advanced search, read/unread status, and bulk actions, CF7 Submissions helps you stay organized. Respond directly to users from your dashboard and keep your submissions tidy. Get CF7 Submissions today for reliable, convenient, and secure contact form management!
+CF7 Submissions never sends your form entries anywhere. Two optional feedback features contact the developer's server at codexpert.io, and only when an administrator chooses to use them:
+
+* **Feedback survey.** If you click the button to take part in the survey shown in the dashboard, your name, email address, site URL and the plugin name are sent to `https://codexpert.io/dashboard`.
+* **Deactivation feedback.** If you submit the form shown when you deactivate the plugin, your answer and comment are sent with your name, email address, site URL, plugin version and install time. **Skip & Deactivate** sends nothing.
+
+These services are provided by Codexpert, Inc. ([codexpert.io](https://codexpert.io)).
+
+### Requirements
+
+* WordPress 6.0 or later
+* PHP 7.4 or later
+* [Contact Form 7](https://wordpress.org/plugins/contact-form-7/), installed and active
+
+### Grow Your Site With More Plugins From Our Team
+
+CF7 Submissions is built by [Codexpert](https://codexpert.io). If it helps you keep your leads, these plugins can help you turn them into customers.
+
+#### [EasyCommerce – AI Ecommerce and Online Store Builder](https://wordpress.org/plugins/easycommerce/)
+
+Ready to sell, not just collect inquiries? EasyCommerce is a free ecommerce plugin for WordPress with a built-in AI shopping agent that can search your catalog, answer shoppers and take orders in a chat. Sell physical goods, digital products, subscriptions and software licenses from one plugin, with no transaction fees on the free core.
+
+#### [WC Affiliate – WooCommerce Affiliate Plugin](https://wordpress.org/plugins/wc-affiliate/)
+
+Running a WooCommerce store? Let affiliates bring you more sales. WC Affiliate gives your affiliates a dashboard to track clicks, referrals and earnings in real time, while you control commissions, cookie duration and payouts. Free to start, built only for WooCommerce.
+
+#### [ThumbPress – Image Optimization and Thumbnail Manager](https://wordpress.org/plugins/image-sizes/)
+
+Speed up the pages that hold your forms. ThumbPress compresses images, converts them to WebP and AVIF, removes unused thumbnail sizes, lazy loads images and stops hotlinking. A faster site helps Core Web Vitals, rankings and form conversions. Trusted by over 20,000 WordPress sites.
+
+[See all plugins by Codexpert](https://profiles.wordpress.org/codexpert/#content-plugins)
 
 == Installation ==
 
-1. Upload \`cf7-submissions\` to the \`/wp-content/plugins/\` directory
+1. Upload `cf7-submissions` to the `/wp-content/plugins/` directory
 2. Activate the plugin through the 'Plugins' menu in WordPress
 3. Find the `Submissions` submenu under `Contact` menu of Contact Form 7
 
@@ -91,24 +151,116 @@ Unfortunately, no. It's developed on top of and compatible with Contact Form 7 o
 
 = How can I contact the user? =
 
-With CF7 Submissions, you have the option to reply to users directly from the submission view screen in the dashboard. it automatically pull the email address(es) submitted in the form fields.
+With CF7 Submissions, you have the option to reply to users directly from the submission view screen in the dashboard. It automatically picks up the email address(es) submitted in the form fields.
 
 = Can I download the attachments submitted by the user? =
 
-Yes, you can. It allows to securely download attachments.
+Yes. Open the submission and click the file to download it securely.
 
 = What will happen to the files if I delete a submission? =
 
 If you delete a submission, all input data along with the attachment files will be deleted.
 
+= Do I need to set anything up for each form? =
+
+No. Once activated, CF7 Submissions saves entries from all your Contact Form 7 forms automatically. There are no settings to configure.
+
+= Where can I find the saved submissions? =
+
+Go to **Contact > Submissions** in your WordPress dashboard. You can also click the count in the **Submissions** column on the Contact Forms list to see the entries of a single form.
+
+= Will it save submissions that were sent before I installed the plugin? =
+
+No. Contact Form 7 does not keep a copy of past messages, so there is nothing to import. Every submission made after you activate the plugin is saved.
+
+= Contact Form 7 is not sending emails. Will I still get the entries? =
+
+Yes. Entries are saved whether the email is sent or fails, so messages that never leave your server, bounce, land in spam or get deleted from your inbox are all kept in your dashboard. You should still fix your mail setup, for example with an SMTP plugin, so you get notified of new entries.
+
+= Are spam submissions saved? =
+
+No. Submissions that Contact Form 7 or its spam protection (such as reCAPTCHA or Akismet) flags as spam are not saved.
+
+= Does it change the emails Contact Form 7 sends? =
+
+No. Contact Form 7 keeps sending its emails exactly as before. CF7 Submissions only saves a copy of each entry.
+
+= Who can see the submissions? =
+
+Only users who can manage site options, which by default means Administrators.
+
+= Are uploaded files safe? =
+
+Uploaded files are copied to `wp-content/uploads/cf7-submissions`, and the folder is protected with an `.htaccess` file so they cannot be opened by direct link on Apache servers. Administrators download them through a protected download link. If your site runs on Nginx, add a rule to deny direct access to that folder.
+
+= What information is stored with each submission? =
+
+All form field values, uploaded files, the form, the page it was submitted from, the user ID of a logged-in visitor, the visitor's IP address and the submission time. Since this can include personal data, mention it in your privacy policy.
+
+= Can I export submissions to CSV or Excel? =
+
+Not at the moment. Submissions can be viewed, filtered, replied to and deleted from the dashboard.
+
+= What happens to my data if I uninstall the plugin? =
+
+Your saved submissions and uploaded files are kept in the database and in the uploads folder, so you do not lose them by accident. Delete the submissions from the dashboard before uninstalling if you want them removed, or let a developer return `true` from the `cf7-submissions_delete_data_on_uninstall` filter to remove everything on deletion.
+
+= Is CF7 Submissions free? =
+
+Yes. All features listed on this page are free.
+
 == Screenshots ==
 
-1. Links from the Contact Forms page to see filtered submissions
-2. List of submissions
-3. Single submission
-4. Contact form
+1. Submissions list with form, container, user and status filters, unread highlighting and bulk actions
+2. Single submission with form data, uploaded files, submission details and the reply box
+3. Reply to the sender from WordPress, with recipients picked from the submitted email addresses
+4. Submissions count column on the Contact Forms list, linking to each form's entries
 
 == Changelog ==
+
+= v0.50 — 2026-12-01 =
+
+NEW:
+
+- **Submissions are saved even when Contact Form 7 fails to send its notification email**
+- **Unread submission count** shown next to the Submissions menu
+- Contact Form 7 is declared as a required plugin
+- Notice on the plugin's screens when saved field values belong to no entry, left behind by IPv6 submissions that failed to save before this fix
+
+FIXES:
+
+- **Submissions from visitors with an IPv6 address, or behind a proxy that sends several addresses, were not saved.** The IP column is now wide enough and only one valid address is stored
+- **Checkbox, radio and multi-select field values were saved empty**
+- **Submissions submenu and column missing with Contact Form 7 v6.2+**
+- **Attachment download failed on Windows servers**
+- **Replying to submitters is now limited to administrators**
+- A missing PHP fileinfo extension could break form submission when a file was uploaded
+- Reply form reported success when the email could not be sent, and stayed loading on errors
+- Bulk actions from the bottom dropdown did nothing, and deleting from the top dropdown skipped the confirmation
+- Delete and read/unread actions kept running after redirecting
+- A PHP warning on the Submissions screens when a submitting user had since been deleted. The list now shows "Deleted User"
+- The database upgrade is locked so two admin requests cannot run it at once, and a one-off background task runs it on sites whose admin is not visited
+
+IMPROVEMENTS:
+
+- **Plugin code rebuilt on a cleaner, modern structure.** Your saved submissions, files and settings are untouched
+- All admin database queries now use prepared statements
+- Attachment downloads are limited to files inside the plugin's upload folder
+- Form Data table on the single submission screen: wider field column, roomier cells, long values wrap and empty values show a dash
+- Unused front-end modal assets removed
+- Site audit admin notice removed
+- The readme now lists the two optional feedback forms that contact codexpert.io
+- Readme description and FAQ rewritten
+
+FOR DEVELOPERS:
+
+- New `cf7-submissions_delete_data_on_uninstall` filter to remove tables and uploaded files when the plugin is deleted (data is kept by default)
+- New `cf7sub_trust_proxy_headers` filter. Return `false` to record the connecting IP only and ignore client-set proxy headers
+- New hooks: `cf7sub_submission_stored`, `cf7sub_list_before`
+- The `cf7sub_get_posts` filter is now `cf7-submissions_get_posts`
+
+= v0.28 — 2026-07-03 =
+- Compatibility tested with WordPress v70
 
 = v0.27 — 2026-04-15 =
 - Compatibility tested with WordPress v6.9
@@ -167,3 +319,6 @@ If you delete a submission, all input data along with the attachment files will 
 - Initial release
 
 == Upgrade Notice ==
+
+= 0.50 =
+Internal rewrite. Saved submissions and files are kept. Back up your site before updating. Developers: the `cf7sub_get_posts` filter was renamed `cf7-submissions_get_posts`.

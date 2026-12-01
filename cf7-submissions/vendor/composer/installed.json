@@ -58,18 +58,18 @@
             "source": {
                 "type": "git",
                 "url": "https://github.com/pluggableio/marketing.git",
-                "reference": "f07968516a9e47cb830ffc315e4c8c6be078dfef"
+                "reference": "660bcf5e59a0deeb355139999d60a8bf9a3720fd"
             },
             "dist": {
                 "type": "zip",
-                "url": "https://api.github.com/repos/pluggableio/marketing/zipball/f07968516a9e47cb830ffc315e4c8c6be078dfef",
-                "reference": "f07968516a9e47cb830ffc315e4c8c6be078dfef",
+                "url": "https://api.github.com/repos/pluggableio/marketing/zipball/660bcf5e59a0deeb355139999d60a8bf9a3720fd",
+                "reference": "660bcf5e59a0deeb355139999d60a8bf9a3720fd",
                 "shasum": ""
             },
             "require": {
                 "php": ">=7.2.0"
             },
-            "time": "2025-04-20T05:20:32+00:00",
+            "time": "2026-10-27T08:26:03+00:00",
             "default-branch": true,
             "type": "library",
             "installation-source": "dist",

@@ -6,7 +6,5 @@ $vendorDir = dirname(__DIR__);
 $baseDir = dirname($vendorDir);
 
 return array(
-    'Codexpert\\CF7_Submissions\\App\\' => array($baseDir . '/app'),
-    'Codexpert\\CF7_Submissions\\API\\' => array($baseDir . '/api'),
-    'Codexpert\\CF7_Submissions\\' => array($baseDir . '/classes'),
+    'CF7_Submissions\\' => array($baseDir . '/app'),
 );

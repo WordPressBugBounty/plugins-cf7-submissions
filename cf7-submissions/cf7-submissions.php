@@ -1,20 +1,20 @@
 <?php
 /**
- * Plugin Name:			CF7 Submissions
- * Plugin URI:			https://pluggable.io/plugin/cf7-submissions
- * Description:			Securely Store and Manage Contact Form 7 Submissions Hassle-Free
- * Version:				0.27
- * Requires at least:	6.0
- * Requires PHP:		7.4
- * Author:				Codexpert, Inc
- * Author URI:			https://codexpert.io
- * License:				GPLv2 or later
- * License URI:			http://www.gnu.org/licenses/old-licenses/gpl-2.0.html
- * Text Domain:			cf7-submissions
- * Domain Path:			/languages
- */
-
-/**
+ * Plugin Name: CF7 Submissions
+ * Plugin URI: https://pluggable.io/plugin/cf7-submissions
+ * Author: Codexpert, Inc
+ * Author URI: https://codexpert.io
+ * Description: Securely Store and Manage Contact Form 7 Submissions Hassle-Free
+ * Version: 0.50
+ * Requires at least: 6.0
+ * Tested up to: 7.0
+ * Requires PHP: 7.4
+ * Requires Plugins: contact-form-7
+ * Text Domain: cf7-submissions
+ * Domain Path: /languages
+ * License: GPLv3 or later
+ * License URI: https://www.gnu.org/licenses/gpl-3.0.html
+ *
  * CF7 Submissions is free software: you can redistribute it and/or modify
  * it under the terms of the GNU General Public License as published by
  * the Free Software Foundation, either version 3 of the License, or
@@ -24,241 +24,120 @@
  * but WITHOUT ANY WARRANTY; without even the implied warranty of
  * MERCHANTABILITY or FITNESS FOR A PARTICULAR PURPOSE. See the
  * GNU General Public License for more details.
+ *
+ * @package CF7_Submissions
  */
 
-namespace Codexpert\CF7_Submissions;
+namespace CF7_Submissions;
 
-use Codexpert\Plugin\Notice;
-use Pluggable\Marketing\Survey;
-use Pluggable\Marketing\Feature;
-use Pluggable\Marketing\Deactivator;
+defined( 'ABSPATH' ) || exit;
+
+define( 'CF7_SUBMISSIONS_FILE', __FILE__ );
+define( 'CF7_SUBMISSIONS_VERSION', '0.50' );
 
 /**
- * if accessed directly, exit.
+ * Schema version, bumped only when the database structure changes.
+ *
+ * Kept separate from CF7_SUBMISSIONS_VERSION so a routine release does not re-run the
+ * installer against every existing site.
  */
-if ( ! defined( 'ABSPATH' ) ) {
-	exit;
-}
+define( 'CF7_SUBMISSIONS_DB_VERSION', '1.0.1' );
+
+define( 'CF7_SUBMISSIONS_PLUGIN_DIR', plugin_dir_path( CF7_SUBMISSIONS_FILE ) );
+define( 'CF7_SUBMISSIONS_PLUGIN_URL', plugin_dir_url( CF7_SUBMISSIONS_FILE ) );
+define( 'CF7_SUBMISSIONS_ASSETS_URL', CF7_SUBMISSIONS_PLUGIN_URL . 'assets/' );
+
+require_once __DIR__ . '/vendor/autoload.php';
+
+register_activation_hook( CF7_SUBMISSIONS_FILE, __NAMESPACE__ . '\\cf7s_install' );
 
 /**
- * Main class for the plugin
- * @package Plugin
- * @author Codexpert <hi@codexpert.io>
+ * Runs the install routines when the plugin is activated.
+ *
+ * Installs database tables, sets initial seeds and checks database versions.
+ *
+ * @param bool $network_wide Whether the plugin is being activated network-wide.
+ * @return void
  */
-final class Plugin {
+function cf7s_install( $network_wide = false ) {
+	if ( $network_wide && is_multisite() ) {
+		$site_ids = get_sites(
+			array(
+				'fields' => 'ids',
+				'number' => 0,
+			)
+		);
 
-	public $plugin;
-	
-	/**
-	 * Plugin instance
-	 * 
-	 * @access private
-	 * 
-	 * @var Plugin
-	 */
-	private static $_instance;
-
-	/**
-	 * The constructor method
-	 * 
-	 * @access private
-	 * 
-	 * @since 0.9
-	 */
-	private function __construct() {
-
-		/**
-		 * Includes required files
-		 */
-		$this->include();
-
-		/**
-		 * Defines contants
-		 */
-		$this->define();
-
-		/**
-		 * Runs actual hooks
-		 */
-		$this->hook();
-	}
-
-	/**
-	 * Includes files
-	 * 
-	 * @access private
-	 * 
-	 * @uses composer
-	 * @uses psr-4
-	 */
-	private function include() {
-		require_once( ABSPATH . 'wp-admin/includes/upgrade.php' );
-		require_once( ABSPATH . 'wp-includes/PHPMailer/PHPMailer.php' );
-		require_once( ABSPATH . 'wp-admin/includes/class-wp-filesystem-base.php' );
-		require_once( ABSPATH . 'wp-admin/includes/class-wp-filesystem-direct.php' );
-		require_once( dirname( __FILE__ ) . '/vendor/autoload.php' );
-	}
-
-	/**
-	 * Define variables and constants
-	 * 
-	 * @access private
-	 * 
-	 * @uses get_plugin_data
-	 * @uses plugin_basename
-	 */
-	private function define() {
-
-		/**
-		 * Define some constants
-		 * 
-		 * @since 0.9
-		 */
-		define( 'CF7S', __FILE__ );
-		define( 'CF7S_DIR', dirname( CF7S ) );
-		define( 'CF7S_ASSET', plugins_url( 'assets', CF7S ) );
-		define( 'CF7S_DEBUG', apply_filters( 'cf7-submissions_debug', true ) );
-
-		/**
-		 * The plugin data
-		 * 
-		 * @since 0.9
-		 * @var $plugin
-		 */
-		$this->plugin					= get_plugin_data( CF7S, true, false );
-		$this->plugin['basename']		= plugin_basename( CF7S );
-		$this->plugin['file']			= CF7S;
-		$this->plugin['server']			= apply_filters( 'cf7-submissions_server', 'https://codexpert.io/dashboard' );
-		$this->plugin['min_php']		= '7.4';
-		$this->plugin['min_wp']			= '6.0';
-		$this->plugin['icon']			= CF7S_ASSET . '/img/icon.png';
-		$this->plugin['depends']		= [ 'contact-form-7/wp-contact-form-7.php' => 'Contact Form 7' ];
-		
-		$this->plugin['hash_deactivator'] = 'fd149c48-25af-4612-8e6e-06496e983099';
-		$this->plugin['hash_survey']      = '680b0b59-8acf-4c44-a020-ff106ba4c2df';
-		$this->plugin['hash_wizard']      = '193060fe-c1f6-42ed-92f7-2b652bd75b0c';
-	}
-
-	/**
-	 * Hooks
-	 * 
-	 * @access private
-	 * 
-	 * Executes main plugin features
-	 *
-	 * To add an action, use $instance->action()
-	 * To apply a filter, use $instance->filter()
-	 * To register a shortcode, use $instance->register()
-	 * To add a hook for logged in users, use $instance->priv()
-	 * To add a hook for non-logged in users, use $instance->nopriv()
-	 * 
-	 * @return void
-	 */
-	private function hook() {
-
-		if( is_admin() ) :
-
-			/**
-			 * Admin facing hooks
-			 */
-			$admin = new App\Admin( $this->plugin );
-			$admin->action( 'admin_footer', 'modal' );
-			$admin->action( 'init', 'i18n' );
-			$admin->action( 'admin_enqueue_scripts', 'enqueue_scripts' );
-			$admin->filter( "plugin_action_links_contact-form-7/wp-contact-form-7.php", 'action_links' );
-			$admin->filter( "plugin_action_links_{$this->plugin['basename']}", 'action_links' );
-			$admin->action( 'admin_footer_text', 'footer_text' );
-			$admin->filter( 'manage_toplevel_page_wpcf7_columns', 'add_table_column', 11 );
-			$admin->filter( 'cx-plugin_table_row_class', 'table_row_class', 10, 2 );
-			$admin->action( 'cx-plugin_tablenav', 'filter_buttons', 10, 2 );
-			$admin->action( 'admin_menu', 'admin_menu' );
-			$admin->action( 'admin_init', 'download' );
-
-			/**
-			 * Renders different notices
-			 * 
-			 * @package Codexpert\Plugin
-			 * 
-			 * @author Codexpert <hi@codexpert.io>
-			 */
-			$notice = new Notice( $this->plugin );
-
-			/**
-			 * Marketing Modules
-			 * 
-			 * @package Pluggable\Marketing
-			 * 
-			 * @author Pluggable <hi@pluggable.io>
-			 */
-			// new Feature( $this->plugin, [ 'reserved' => [] ] );
-			new Survey( $this->plugin );
-			new Deactivator( $this->plugin );
-
-		else : // ! is_admin() ?
-
-			/**
-			 * Front facing hooks
-			 */
-			$front = new App\Front( $this->plugin );
-			$front->action( 'wp_head', 'head' );
-			$front->action( 'wp_footer', 'modal' );
-			$front->action( 'wp_enqueue_scripts', 'enqueue_scripts' );
-			$front->filter( 'wpcf7_form_hidden_fields', 'show_user_id' );
-
-		endif;
-
-		/**
-		 * Installer facing hooks
-		 */
-		$installer = new App\Installer( $this->plugin );
-		$installer->activate( 'install' );
-		$installer->deactivate( 'uninstall' );
-
-		/**
-		 * Submission hooks
-		 *
-		 * Executes on both the admin area and front area
-		 */
-		$submission = new App\Submission( $this->plugin );
-		$submission->action( 'wpcf7_mail_sent', 'store' );
-		$submission->action( 'admin_init', 'delete' );
-		$submission->action( 'admin_init', 'read_unread' );
-		$submission->action( 'admin_init', 'bulk_action' );
-
-		/**
-		 * AJAX related hooks
-		 */
-		$ajax = new App\AJAX( $this->plugin );
-		$ajax->priv( 'cf7s-contact', 'contact' );
-	}
-
-	/**
-	 * Cloning is forbidden.
-	 * 
-	 * @access public
-	 */
-	public function __clone() { }
-
-	/**
-	 * Unserializing instances of this class is forbidden.
-	 * 
-	 * @access public
-	 */
-	public function __wakeup() { }
-
-	/**
-	 * Instantiate the plugin
-	 * 
-	 * @access public
-	 * 
-	 * @return $_instance
-	 */
-	public static function instance() {
-		if ( is_null( self::$_instance ) ) {
-			self::$_instance = new self();
+		foreach ( $site_ids as $site_id ) {
+			switch_to_blog( $site_id );
+			cf7s_install_site();
+			restore_current_blog();
 		}
-		return self::$_instance;
+
+		return;
 	}
+
+	cf7s_install_site();
 }
 
-Plugin::instance();
+/**
+ * Runs the install routines against the current site.
+ *
+ * @return void
+ */
+function cf7s_install_site() {
+	Bootstrap\Installer::install();
+	Bootstrap\Activator::activate();
+}
+
+add_action( 'wp_initialize_site', __NAMESPACE__ . '\\cf7s_install_new_site', 100 );
+
+/**
+ * Runs the install routines on newly created multisite sites.
+ *
+ * @param \WP_Site $site The site that was just created.
+ * @return void
+ */
+function cf7s_install_new_site( $site ) {
+	if ( ! function_exists( 'is_plugin_active_for_network' ) ) {
+		require_once ABSPATH . 'wp-admin/includes/plugin.php';
+	}
+
+	if ( ! is_plugin_active_for_network( plugin_basename( CF7_SUBMISSIONS_FILE ) ) ) {
+		return;
+	}
+
+	switch_to_blog( (int) $site->id );
+	cf7s_install_site();
+	restore_current_blog();
+}
+
+register_deactivation_hook( CF7_SUBMISSIONS_FILE, __NAMESPACE__ . '\\cf7s_deactivate' );
+
+/**
+ * Runs reversible cleanup when the plugin is deactivated.
+ *
+ * Scheduled events and runtime flags only — data removal happens in uninstall.php.
+ *
+ * @return void
+ */
+function cf7s_deactivate() {
+	Bootstrap\Deactivator::deactivate();
+}
+
+/*
+ * Priority 5, ahead of the default 10: the dependency notice from the bundled
+ * Codexpert library registers its own `plugins_loaded` callback while booting.
+ */
+add_action( 'plugins_loaded', __NAMESPACE__ . '\\cf7s_initialize', 5 );
+
+/**
+ * Initializes the plugin once all active plugins are loaded.
+ *
+ * Sets the plugin's runtime environment and registers its hooks.
+ *
+ * @return void
+ */
+function cf7s_initialize() {
+	Bootstrap\Initializer::initialize();
+}

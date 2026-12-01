@@ -1,41 +1,35 @@
 <?php
 use Codexpert\Plugin\Table;
-use Codexpert\CF7_Submissions\Helper;
-use Codexpert\CF7_Submissions\Database;
+use CF7_Submissions\Models\Database;
 
-/**
- * if accessed directly, exit.
- */
-if ( ! defined( 'ABSPATH' ) ) {
-	exit;
-}
+defined( 'ABSPATH' ) || exit;
 
 if(
 	isset( $_REQUEST['cf7sub_nonce'] )
 	&& ! wp_verify_nonce( sanitize_text_field( $_REQUEST['cf7sub_nonce'] ), 'cf7-submissions' )
 ) return;
 
-$db = new Database;
+$conditions = array();
 
-$args = [];
-
-if( isset( $_REQUEST['form'] ) && $_REQUEST['form'] != '' ) {
-	$args['form_id'] = (int) sanitize_text_field( $_REQUEST['form'] );
+// phpcs:disable WordPress.Security.NonceVerification.Recommended -- verified above when present.
+foreach ( array(
+	'form'      => 'form_id',
+	'status'    => 'seen',
+	'container' => 'post_id',
+	'user'      => 'user_id',
+) as $param => $column ) {
+	if ( isset( $_REQUEST[ $param ] ) && '' !== $_REQUEST[ $param ] ) {
+		$conditions[] = array( $column => absint( $_REQUEST[ $param ] ) );
+	}
 }
+// phpcs:enable WordPress.Security.NonceVerification.Recommended
 
-if( isset( $_REQUEST['status'] ) && $_REQUEST['status'] != '' ) {
-	$args['seen'] = (int) sanitize_text_field( $_REQUEST['status'] );
-}
-
-if( isset( $_REQUEST['container'] ) && $_REQUEST['container'] != '' ) {
-	$args['post_id'] = (int) sanitize_text_field( $_REQUEST['container'] );
-}
-
-if( isset( $_REQUEST['user'] ) && $_REQUEST['user'] != '' ) {
-	$args['user_id'] = (int) sanitize_text_field( $_REQUEST['user'] );
-}
-
-$data = $db->list( 'submissions', '*', $args );
+$data = array_map(
+	function ( $row ) {
+		return (array) $row;
+	},
+	( new Database( 'submissions' ) )->get_rows( $conditions )
+);
 
 /**
  * Format values where required
@@ -56,9 +50,12 @@ $data = array_map( function( $row ) use ( $cf7sub_nonce, $format, $admin_url ) {
 		esc_url( add_query_arg( [ 'page' => 'cf7-submissions', 'view' => $row_id, 'cf7sub_nonce' => $cf7sub_nonce ] ) )
 	);
 
+	// A deleted user leaves get_userdata() returning false.
+	$user_data = $row['user_id'] != 0 ? get_userdata( $row['user_id'] ) : false;
+
 	$row['user']		= sprintf(
 		'<a href="%2$s">%1$s</a>',
-		$row['user_id'] != 0 ? esc_html( get_userdata( $row['user_id'] )->display_name ) : esc_html__( 'Guest User', 'cf7-submissions' ),
+		$row['user_id'] == 0 ? esc_html__( 'Guest User', 'cf7-submissions' ) : ( $user_data ? esc_html( $user_data->display_name ) : esc_html__( 'Deleted User', 'cf7-submissions' ) ),
 		esc_url( add_query_arg( [ 'page' => 'cf7-submissions', 'user' => $row['user_id'], 'cf7sub_nonce' => $cf7sub_nonce ], $admin_url ) )
 	);
 

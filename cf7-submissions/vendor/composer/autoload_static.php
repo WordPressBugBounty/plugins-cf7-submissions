@@ -4,45 +4,47 @@
 
 namespace Composer\Autoload;
 
-class ComposerStaticInitf61812547dbf99a99aecb622d143afee
+class ComposerStaticInitf6dc10463b1fe9390d9198a3be0a189a
 {
     public static $files = array (
-        '3643df700757a247351b378bc7c3ac76' => __DIR__ . '/../..' . '/inc/functions.php',
+        '30124e3481677360c3dbe7792186ebe9' => __DIR__ . '/../..' . '/app/Helpers/functions.php',
     );
 
     public static $prefixLengthsPsr4 = array (
         'C' =>
         array (
-            'Codexpert\\CF7_Submissions\\App\\' => 30,
-            'Codexpert\\CF7_Submissions\\API\\' => 30,
-            'Codexpert\\CF7_Submissions\\' => 26,
+            'CF7_Submissions\\' => 16,
         ),
     );
 
     public static $prefixDirsPsr4 = array (
-        'Codexpert\\CF7_Submissions\\App\\' =>
+        'CF7_Submissions\\' =>
         array (
             0 => __DIR__ . '/../..' . '/app',
-        ),
-        'Codexpert\\CF7_Submissions\\API\\' =>
-        array (
-            0 => __DIR__ . '/../..' . '/api',
-        ),
-        'Codexpert\\CF7_Submissions\\' =>
-        array (
-            0 => __DIR__ . '/../..' . '/classes',
         ),
     );
 
     public static $classMap = array (
-        'Codexpert\\CF7_Submissions\\App\\AJAX' => __DIR__ . '/../..' . '/app/AJAX.php',
-        'Codexpert\\CF7_Submissions\\App\\Admin' => __DIR__ . '/../..' . '/app/Admin.php',
-        'Codexpert\\CF7_Submissions\\App\\Front' => __DIR__ . '/../..' . '/app/Front.php',
-        'Codexpert\\CF7_Submissions\\App\\Installer' => __DIR__ . '/../..' . '/app/Installer.php',
-        'Codexpert\\CF7_Submissions\\App\\Submission' => __DIR__ . '/../..' . '/app/Submission.php',
-        'Codexpert\\CF7_Submissions\\Database' => __DIR__ . '/../..' . '/classes/Database.php',
-        'Codexpert\\CF7_Submissions\\Filesystem' => __DIR__ . '/../..' . '/classes/Filesystem.php',
-        'Codexpert\\CF7_Submissions\\Helper' => __DIR__ . '/../..' . '/classes/Helper.php',
+        'CF7_Submissions\\Bootstrap\\Activator' => __DIR__ . '/../..' . '/app/Bootstrap/Activator.php',
+        'CF7_Submissions\\Bootstrap\\Deactivator' => __DIR__ . '/../..' . '/app/Bootstrap/Deactivator.php',
+        'CF7_Submissions\\Bootstrap\\Initializer' => __DIR__ . '/../..' . '/app/Bootstrap/Initializer.php',
+        'CF7_Submissions\\Bootstrap\\Installer' => __DIR__ . '/../..' . '/app/Bootstrap/Installer.php',
+        'CF7_Submissions\\Bootstrap\\Uninstaller' => __DIR__ . '/../..' . '/app/Bootstrap/Uninstaller.php',
+        'CF7_Submissions\\Controllers\\Admin\\Contact' => __DIR__ . '/../..' . '/app/Controllers/Admin/Contact.php',
+        'CF7_Submissions\\Controllers\\Admin\\Init' => __DIR__ . '/../..' . '/app/Controllers/Admin/Init.php',
+        'CF7_Submissions\\Controllers\\Admin\\Marketing' => __DIR__ . '/../..' . '/app/Controllers/Admin/Marketing.php',
+        'CF7_Submissions\\Controllers\\Admin\\Menu' => __DIR__ . '/../..' . '/app/Controllers/Admin/Menu.php',
+        'CF7_Submissions\\Controllers\\Admin\\Submission' => __DIR__ . '/../..' . '/app/Controllers/Admin/Submission.php',
+        'CF7_Submissions\\Controllers\\Admin\\Table' => __DIR__ . '/../..' . '/app/Controllers/Admin/Table.php',
+        'CF7_Submissions\\Controllers\\Common\\Submission' => __DIR__ . '/../..' . '/app/Controllers/Common/Submission.php',
+        'CF7_Submissions\\Controllers\\Front\\Init' => __DIR__ . '/../..' . '/app/Controllers/Front/Init.php',
+        'CF7_Submissions\\Helpers\\Filesystem' => __DIR__ . '/../..' . '/app/Helpers/Filesystem.php',
+        'CF7_Submissions\\Helpers\\Utility' => __DIR__ . '/../..' . '/app/Helpers/Utility.php',
+        'CF7_Submissions\\Models\\Database' => __DIR__ . '/../..' . '/app/Models/Database.php',
+        'CF7_Submissions\\Models\\Submission' => __DIR__ . '/../..' . '/app/Models/Submission.php',
+        'CF7_Submissions\\Traits\\Asset' => __DIR__ . '/../..' . '/app/Traits/Asset.php',
+        'CF7_Submissions\\Traits\\Hook' => __DIR__ . '/../..' . '/app/Traits/Hook.php',
+        'CF7_Submissions\\Traits\\Menu' => __DIR__ . '/../..' . '/app/Traits/Menu.php',
         'Codexpert\\Plugin\\Base' => __DIR__ . '/..' . '/codexpert/plugin/src/Base.php',
         'Codexpert\\Plugin\\Fields' => __DIR__ . '/..' . '/codexpert/plugin/src/Fields.php',
         'Codexpert\\Plugin\\Metabox' => __DIR__ . '/..' . '/codexpert/plugin/src/Metabox.php',
@@ -60,9 +62,9 @@ class ComposerStaticInitf61812547dbf99a99aecb622d143afee
     public static function getInitializer(ClassLoader $loader)
     {
         return \Closure::bind(function () use ($loader) {
-            $loader->prefixLengthsPsr4 = ComposerStaticInitf61812547dbf99a99aecb622d143afee::$prefixLengthsPsr4;
-            $loader->prefixDirsPsr4 = ComposerStaticInitf61812547dbf99a99aecb622d143afee::$prefixDirsPsr4;
-            $loader->classMap = ComposerStaticInitf61812547dbf99a99aecb622d143afee::$classMap;
+            $loader->prefixLengthsPsr4 = ComposerStaticInitf6dc10463b1fe9390d9198a3be0a189a::$prefixLengthsPsr4;
+            $loader->prefixDirsPsr4 = ComposerStaticInitf6dc10463b1fe9390d9198a3be0a189a::$prefixDirsPsr4;
+            $loader->classMap = ComposerStaticInitf6dc10463b1fe9390d9198a3be0a189a::$classMap;
 
         }, null, ClassLoader::class);
     }

@@ -1,20 +1,20 @@
 <?php return array(
     'root' => array(
-        'name' => '__root__',
-        'pretty_version' => 'v0.27',
-        'version' => '0.27.0.0',
-        'reference' => '9bca72a13b712d89bd4811b08c634f309f371447',
-        'type' => 'library',
+        'name' => 'codexpert/cf7-submissions',
+        'pretty_version' => 'v0.50',
+        'version' => '0.50.0.0',
+        'reference' => '055daf1d3cbdce14cdac342c1e36ea08748a0e94',
+        'type' => 'wordpress-plugin',
         'install_path' => __DIR__ . '/../../',
         'aliases' => array(),
         'dev' => false,
     ),
     'versions' => array(
-        '__root__' => array(
-            'pretty_version' => 'v0.27',
-            'version' => '0.27.0.0',
-            'reference' => '9bca72a13b712d89bd4811b08c634f309f371447',
-            'type' => 'library',
+        'codexpert/cf7-submissions' => array(
+            'pretty_version' => 'v0.50',
+            'version' => '0.50.0.0',
+            'reference' => '055daf1d3cbdce14cdac342c1e36ea08748a0e94',
+            'type' => 'wordpress-plugin',
             'install_path' => __DIR__ . '/../../',
             'aliases' => array(),
             'dev_requirement' => false,
@@ -33,7 +33,7 @@
         'pluggable/marketing' => array(
             'pretty_version' => 'dev-master',
             'version' => 'dev-master',
-            'reference' => 'f07968516a9e47cb830ffc315e4c8c6be078dfef',
+            'reference' => '660bcf5e59a0deeb355139999d60a8bf9a3720fd',
             'type' => 'library',
             'install_path' => __DIR__ . '/../pluggable/marketing',
             'aliases' => array(
