@@ -27,4 +27,20 @@ trait Menu {
 
 		add_submenu_page( $parent_slug, $page_title, $menu_title, $capability, $menu_slug, $callback, $position );
 	}
+
+	/**
+	 * Add a top-level menu page in the WordPress admin dashboard.
+	 *
+	 * @param string          $page_title Title tag text of the page.
+	 * @param string          $menu_title Text shown in the menu.
+	 * @param string          $capability Capability required to see the menu.
+	 * @param string          $menu_slug  Unique slug of the page.
+	 * @param callable|string $callback   Function that outputs the page.
+	 * @param string          $icon       Dashicons class or URL of the menu icon.
+	 * @param float|int|null  $position   Position in the menu order.
+	 */
+	public function add_menu( $page_title, $menu_title, $capability, $menu_slug, $callback = '', $icon = '', $position = null ) {
+
+		add_menu_page( $page_title, $menu_title, $capability, $menu_slug, $callback, $icon, $position );
+	}
 }

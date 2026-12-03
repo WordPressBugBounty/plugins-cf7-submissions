@@ -1,4 +1,9 @@
 <?php
+use CF7_Submissions\Bootstrap\Installer;
+use CF7_Submissions\Helpers\Utility;
+use CF7_Submissions\Leads\Field_Map;
+use CF7_Submissions\Leads\Form_Settings;
+use CF7_Submissions\Leads\Lead;
 use CF7_Submissions\Models\Database;
 
 defined( 'ABSPATH' ) || exit;
@@ -154,6 +159,29 @@ $admin_url = admin_url( 'admin.php' );
 					<label><?php esc_html_e( 'Submission ID:', 'cf7-submissions' ); ?></label>
 					<?php echo esc_html( $submission_id ); ?>
 				</p>
+				<?php if ( Installer::schema_ready() ) : ?>
+				<p>
+					<span class="dashicons dashicons-id"></span>
+					<label><?php esc_html_e( 'Lead:', 'cf7-submissions' ); ?></label>
+					<?php
+					$lead = ! empty( $submission['lead_id'] ) ? Lead::find( (int) $submission['lead_id'] ) : null;
+
+					if ( $lead ) {
+						// The name, or the email when the lead has none.
+						$lead_name  = trim( $lead['first_name'] . ' ' . $lead['last_name'] );
+						$lead_label = '' !== $lead_name ? $lead_name : $lead['email'];
+
+						if ( Installer::schema_ready( Installer::ACTIVITY_VERSION ) ) {
+							printf( '<a href="%2$s">%1$s</a>', esc_html( $lead_label ), esc_url( Lead::url( (int) $lead['id'] ) ) );
+						} else {
+							echo esc_html( $lead_label );
+						}
+					} else {
+						printf( '<span title="%2$s">%1$s</span>', esc_html__( 'None', 'cf7-submissions' ), esc_attr__( 'No email address was found in this submission, or it is not linked yet.', 'cf7-submissions' ) );
+					}
+					?>
+				</p>
+				<?php endif; ?>
 				<p>
 					<span class="dashicons dashicons-media-document"></span>
 					<label><?php esc_html_e( 'Form Name:', 'cf7-submissions' ); ?></label>
@@ -211,59 +239,15 @@ $admin_url = admin_url( 'admin.php' );
 		</div>
 
 		<?php
-		$emails = [];
-		foreach ( $fields as $row ) {
-			if( is_email( $row['value'] ) ) {
-				$emails[ $row['field'] ] = $row['value'];
-			}
-		}
-		if( count( $emails ) > 0 ) : ?>
-		
-		<div id="cf7s-contact-wrap" class="cf7s-wrap postbox">
-			<form id="cf7s-contact-form">
-				<?php wp_nonce_field( 'cf7-submissions', 'cf7sub_nonce' ); ?>
-				<input type="hidden" name="action" value="cf7s-contact">
-				<input type="hidden" name="submission_id" value="<?php echo esc_attr( $submission_id ); ?>">
-				<div class="postbox-header">
-					<h2 class="hndle"><?php esc_html_e( 'Contact Sender', 'cf7-submissions' ); ?></h2>
-				</div>
-				<div class="inside">
-					<p>
-						<label><?php esc_html_e( 'Recipient(s)', 'cf7-submissions' ); ?></label>
-						<select name="to[]" class="cf7s-contact-to chosen" multiple>
-							<?php
-							foreach ( $emails as $field => $email ) {
-								printf(
-									'<option value="%2$s">%1$s &lt;%2$s&gt;</option>',
-									esc_html( $field ),
-									esc_attr( $email )
-								);
-							}
-							?>
-						</select>
-						<small><?php esc_html_e( 'Based on the email address(es) collected in the form submission', 'cf7-submissions' ) ?></small>
-					</p>
-					<p>
-						<label><?php esc_html_e( 'Subject', 'cf7-submissions' ); ?></label>
-						<input type="text" name="subject" placeholder="<?php esc_html_e( 'Mail subject line', 'cf7-submissions' ); ?>" />
-					</p>
-					<p>
-						<label><?php esc_html_e( 'Message', 'cf7-submissions' ); ?></label>
-						<textarea name="message" placeholder="<?php esc_html_e( 'Main message body', 'cf7-submissions' ); ?>" rows="5"></textarea>
-					</p>
-				</div>
-				<div class="handle-contact">
-					<p id="cf7s-contact-buttons">
-						<span id="cf7s-contact-msg"></span>
-						<button type="submit" class="button button-small button-primary cf7s-send">
-							<span class="dashicons dashicons-yes"></span> <?php esc_html_e( 'Send Email', 'cf7-submissions' ); ?>
-						</button>
-					</p>
-				</div>
-			</form>
-		</div><!-- #cf7s-contact-wrap -->
-		
-		<?php endif; ?>
+		// The reply box is shared with the lead screen. It draws nothing when the submission holds no address.
+		echo Utility::get_template( // phpcs:ignore WordPress.Security.EscapeOutput.OutputNotEscaped -- the partial escapes its own output.
+			'partials/reply-box.php',
+			array(
+				'recipients'    => Field_Map::recipients( wp_list_pluck( $fields, 'value', 'field' ), Form_Settings::get( (int) $submission['form_id'] ) ),
+				'submission_id' => $submission_id,
+			)
+		);
+		?>
 
 	</div><!-- #cf7s-right-col -->
 </div>

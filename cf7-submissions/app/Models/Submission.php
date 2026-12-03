@@ -3,6 +3,8 @@ namespace CF7_Submissions\Models;
 
 defined( 'ABSPATH' ) || exit;
 
+use CF7_Submissions\Bootstrap\Installer;
+use CF7_Submissions\Leads\Lead;
 use CF7_Submissions\Helpers\Filesystem;
 
 /**
@@ -75,7 +77,7 @@ class Submission {
 			return null;
 		}
 
-		$hidden = cf7sub_hidden_fields();
+		$hidden = array_flip( cf7sub_hidden_field_names() );
 
 		foreach ( $posted_data as $key => $value ) {
 
@@ -99,6 +101,11 @@ class Submission {
 		}
 
 		$this->store_files( $submission_id, $uploaded_files );
+
+		// Link the entry to a lead. Skipped until the leads schema is in place; the backfill catches up.
+		if ( Installer::schema_ready() ) {
+			Lead::capture( $submission_id, array_diff_key( $posted_data, $hidden, $uploaded_files ), (int) $meta['time'], (int) $meta['form_id'] );
+		}
 
 		return $submission_id;
 	}
@@ -175,6 +182,10 @@ class Submission {
 		$submission_id = (int) $submission_id;
 		$dir           = trailingslashit( cf7sub_upload_dir() );
 
+		// Remember whose it was, so that lead's count can be fixed afterwards.
+		$row     = Installer::schema_ready() ? $this->submissions->get_by_id( $submission_id ) : null;
+		$lead_id = $row && ! empty( $row->lead_id ) ? (int) $row->lead_id : 0;
+
 		// Files first, while the rows that name them still exist.
 		$files = $this->files->get_rows( array( array( 'submission_id' => $submission_id ) ) );
 
@@ -185,6 +196,10 @@ class Submission {
 		$this->submissions->delete_row( $submission_id );
 		$this->data->delete_where( array( 'submission_id' => $submission_id ) );
 		$this->files->delete_where( array( 'submission_id' => $submission_id ) );
+
+		if ( $lead_id ) {
+			Lead::recount( array( $lead_id ) );
+		}
 	}
 
 	/**

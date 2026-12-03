@@ -48,11 +48,14 @@ class Submission {
 		}
 
 		// phpcs:disable WordPress.Security.NonceVerification.Missing
+		// A user ID the site did not sign (forged, tampered or missing) is stored as 0.
+		$user_id = isset( $_POST['cf7s-user_id'] ) ? cf7sub_verify_user_id( sanitize_text_field( wp_unslash( $_POST['cf7s-user_id'] ) ) ) : 0;
+
 		$submission_id = ( new Submission_Model() )->store(
 			array(
 				'form_id' => isset( $_POST['_wpcf7'] ) ? absint( $_POST['_wpcf7'] ) : 0,
 				'post_id' => isset( $_POST['_wpcf7_container_post'] ) ? absint( $_POST['_wpcf7_container_post'] ) : 0,
-				'user_id' => isset( $_POST['cf7s-user_id'] ) ? absint( $_POST['cf7s-user_id'] ) : 0,
+				'user_id' => $user_id,
 				'ip'      => cf7sub_user_ip(),
 				'time'    => date_i18n( 'U' ),
 			),

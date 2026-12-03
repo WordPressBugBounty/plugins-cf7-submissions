@@ -14,6 +14,20 @@
 use CF7_Submissions\Helpers\Utility;
 use CF7_Submissions\Models\Database;
 
+if ( ! function_exists( 'cf7sub_user_can' ) ) {
+	/**
+	 * Whether the current user holds one of the plugin's capabilities.
+	 *
+	 * Anyone who can manage options passes as well, so an administrator is never locked out.
+	 *
+	 * @param string $capability One of the `Caps` constants.
+	 * @return bool
+	 */
+	function cf7sub_user_can( $capability ) {
+		return current_user_can( $capability ) || current_user_can( 'manage_options' ); // phpcs:ignore WordPress.WP.Capabilities.Unknown -- registered by this plugin.
+	}
+}
+
 if ( ! function_exists( 'cf7sub_upload_dir' ) ) {
 	/**
 	 * Absolute path of the directory submission attachments are stored in.
@@ -25,6 +39,94 @@ if ( ! function_exists( 'cf7sub_upload_dir' ) ) {
 	}
 }
 
+if ( ! function_exists( 'cf7sub_secret' ) ) {
+	/**
+	 * Site secret used to sign the hidden user-id field.
+	 *
+	 * Created lazily with `add_option()` (atomic), so two requests racing on a fresh
+	 * site end up with the same value. If it cannot be stored, a key derived from the
+	 * WordPress salts is used instead, so the signature never falls back to a key
+	 * anybody could compute.
+	 *
+	 * @return string
+	 */
+	function cf7sub_secret() {
+		$secret = get_option( 'cf7-submissions_secret' );
+
+		if ( ! is_string( $secret ) || '' === $secret ) {
+			try {
+				add_option( 'cf7-submissions_secret', bin2hex( random_bytes( 32 ) ), '', false );
+			} catch ( \Exception $e ) { // phpcs:ignore Generic.CodeAnalysis.EmptyStatement.DetectedCatch
+				// No source of randomness: use the salt-derived key below.
+			}
+
+			$secret = get_option( 'cf7-submissions_secret' );
+		}
+
+		if ( ! is_string( $secret ) || '' === $secret ) {
+			$secret = hash_hmac( 'sha256', 'cf7-submissions', wp_salt( 'auth' ) );
+		}
+
+		return $secret;
+	}
+}
+
+if ( ! function_exists( 'cf7sub_sign_user_id' ) ) {
+	/**
+	 * Signs a user ID: `{id}.{hmac}`. Guests (0) stay a bare `0`.
+	 *
+	 * The value is not bound to a form. The signature only has to prove the ID was
+	 * issued by this site, and tying it to Contact Form 7's "current form" would drop
+	 * the user whenever that guess is wrong.
+	 *
+	 * @param int $user_id User ID.
+	 * @return string
+	 */
+	function cf7sub_sign_user_id( $user_id ) {
+		$user_id = absint( $user_id );
+
+		if ( ! $user_id ) {
+			return '0';
+		}
+
+		return $user_id . '.' . hash_hmac( 'sha256', 'user|' . $user_id, cf7sub_secret() );
+	}
+}
+
+if ( ! function_exists( 'cf7sub_verify_user_id' ) ) {
+	/**
+	 * Returns the user ID in a signed value, or 0 when it is missing, malformed or forged.
+	 *
+	 * @param mixed $value The posted `cf7s-user_id`.
+	 * @return int
+	 */
+	function cf7sub_verify_user_id( $value ) {
+		if ( ! is_string( $value ) || false === strpos( $value, '.' ) ) {
+			return 0;
+		}
+
+		list( $user_id, $mac ) = explode( '.', $value, 2 );
+
+		// Canonical digits only: no sign, no leading zeros, no overflow.
+		if ( ! ctype_digit( $user_id ) || (string) (int) $user_id !== $user_id || (int) $user_id < 1 ) {
+			return 0;
+		}
+
+		return hash_equals( hash_hmac( 'sha256', 'user|' . $user_id, cf7sub_secret() ), $mac ) ? (int) $user_id : 0;
+	}
+}
+
+if ( ! function_exists( 'cf7sub_hidden_field_names' ) ) {
+	/**
+	 * Names of the hidden fields this plugin adds. They are plumbing, never stored as data.
+	 *
+	 * @return string[]
+	 */
+	function cf7sub_hidden_field_names() {
+		return array( 'cf7s-user_id', 'cf7sub_nonce' );
+	}
+}
+
 if ( ! function_exists( 'cf7sub_hidden_fields' ) ) {
 	/**
 	 * Hidden fields appended to every Contact Form 7 form.
@@ -33,7 +135,7 @@ if ( ! function_exists( 'cf7sub_hidden_fields' ) ) {
 	 */
 	function cf7sub_hidden_fields() {
 		return array(
-			'cf7s-user_id' => get_current_user_id(),
+			'cf7s-user_id' => cf7sub_sign_user_id( get_current_user_id() ),
 			'cf7sub_nonce' => wp_create_nonce( 'cf7-submissions' ),
 		);
 	}

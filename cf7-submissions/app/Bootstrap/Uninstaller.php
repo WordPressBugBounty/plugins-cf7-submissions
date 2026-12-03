@@ -4,6 +4,7 @@ namespace CF7_Submissions\Bootstrap;
 defined( 'ABSPATH' ) || exit;
 
 use CF7_Submissions\Helpers\Filesystem;
+use CF7_Submissions\Helpers\Lock;
 use CF7_Submissions\Models\Database;
 
 /**
@@ -18,7 +19,7 @@ class Uninstaller {
 	 *
 	 * @var string[]
 	 */
-	private $tables = array( 'submissions', 'submission_data', 'submission_files' );
+	private $tables = array( 'submissions', 'submission_data', 'submission_files', 'leads', 'lead_events', 'lead_notes', 'audit_log' );
 
 	/**
 	 * Options the plugin writes.
@@ -28,7 +29,12 @@ class Uninstaller {
 	private $options = array(
 		'cf7-submissions_activated',
 		'cf7-submissions_db_version',
-		'cf7-submissions_upgrade_lock',
+		'cf7-submissions_backfill',
+		'cf7-submissions_orphans_dismissed',
+		'cf7-submissions_delete_data',
+		'cf7-submissions_erase_submissions',
+		'cf7-submissions_secret',
+		'cf7-submissions_event_retention_days',
 		// Written by releases before 0.9.0.
 		'cf7s-submissions_version',
 		'cf7s-submissions_install_time',
@@ -48,7 +54,7 @@ class Uninstaller {
 		 * Submissions and their uploaded files are the site owner's data. They are
 		 * only erased when a site opts in, so deleting the plugin never loses them.
 		 */
-		if ( apply_filters( 'cf7-submissions_delete_data_on_uninstall', false ) ) {
+		if ( apply_filters( 'cf7-submissions_delete_data_on_uninstall', (bool) get_option( 'cf7-submissions_delete_data', false ) ) ) {
 			$uninstaller->drop_tables();
 			$uninstaller->remove_uploads();
 		}
@@ -92,5 +98,7 @@ class Uninstaller {
 
 		delete_transient( 'cf7-submissions_upgrade_failed' );
 		delete_transient( 'cf7-submissions_orphans' );
+
+		Lock::purge();
 	}
 }

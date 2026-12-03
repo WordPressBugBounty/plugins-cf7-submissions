@@ -1,9 +1,9 @@
 <?php return array(
     'root' => array(
         'name' => 'codexpert/cf7-submissions',
-        'pretty_version' => 'v0.50',
-        'version' => '0.50.0.0',
-        'reference' => '055daf1d3cbdce14cdac342c1e36ea08748a0e94',
+        'pretty_version' => 'v0.80',
+        'version' => '0.80.0.0',
+        'reference' => 'acf7338fe640696f6a6ed6c7da7738cb7426ecaf',
         'type' => 'wordpress-plugin',
         'install_path' => __DIR__ . '/../../',
         'aliases' => array(),
@@ -11,9 +11,9 @@
     ),
     'versions' => array(
         'codexpert/cf7-submissions' => array(
-            'pretty_version' => 'v0.50',
-            'version' => '0.50.0.0',
-            'reference' => '055daf1d3cbdce14cdac342c1e36ea08748a0e94',
+            'pretty_version' => 'v0.80',
+            'version' => '0.80.0.0',
+            'reference' => 'acf7338fe640696f6a6ed6c7da7738cb7426ecaf',
             'type' => 'wordpress-plugin',
             'install_path' => __DIR__ . '/../../',
             'aliases' => array(),

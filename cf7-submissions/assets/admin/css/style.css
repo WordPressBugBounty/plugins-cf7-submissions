@@ -56,6 +56,18 @@ body:not(.mobile) #cf7s-single-wrap {
 .button.cf7s-send {
     float: right;
 }
+#cf7s-contact-msg {
+    display: inline-block;
+    max-width: calc(100% - 120px);
+    line-height: 28px;
+    font-weight: 600;
+}
+#cf7s-contact-msg.cf7s-msg-ok {
+    color: #007017;
+}
+#cf7s-contact-msg.cf7s-msg-error {
+    color: #b32d2e;
+}
 #cf7s-actions-wrap p label {
     width: 120px;
     display: inline-block;

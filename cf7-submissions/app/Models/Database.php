@@ -86,9 +86,9 @@ class Database {
 
 		// Add primary key.
 		if ( ! empty( $options['primary_key'] ) ) {
-			$sql .= "PRIMARY KEY ({$options['primary_key']}),\n";
+			$sql .= "PRIMARY KEY  ({$options['primary_key']}),\n";
 		} else {
-			$sql .= "PRIMARY KEY ({$this->primary_key}),\n";
+			$sql .= "PRIMARY KEY  ({$this->primary_key}),\n";
 		}
 
 		// Add unique keys.
@@ -101,7 +101,7 @@ class Database {
 		// Add indexes.
 		if ( ! empty( $options['indexes'] ) ) {
 			foreach ( $options['indexes'] as $index => $columns ) {
-				$sql .= "INDEX $index ($columns),\n";
+				$sql .= "KEY $index ($columns),\n";
 			}
 		}
 
@@ -112,11 +112,9 @@ class Database {
 		dbDelta( $sql );
 
 		// Check if the table exists after creation.
-		if ( $this->db->get_var( "SHOW TABLES LIKE '{$this->table_name}'" ) === null ) {
-			return false;
-		}
+		$like = $this->db->prepare( 'SHOW TABLES LIKE %s', $this->db->esc_like( $this->table_name ) );
 
-		return true;
+		return $this->table_name === $this->db->get_var( $like );
 	}
 
 

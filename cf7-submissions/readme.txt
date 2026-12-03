@@ -1,44 +1,52 @@
-=== CF7 Submissions – Securely Store Contact Form 7 Data and Attachments, Reply to the Sender and more ===
+=== CF7 Submissions – Save Contact Form 7 Entries to the Database, Manage Leads and Reply ===
 Contributors: pluggable, codexpert, mukto90
 Donate link: https://pluggable.io/plugin/cf7-submissions
-Tags: contact form, contact form 7, contact form 7 submissions, contact form 7 entries, contact form 7 messages
+Tags: contact form 7, cf7 database, contact form 7 submissions, form entries, leads
 Requires at least: 6.0
 Tested up to: 7.0
-Stable tag: 0.50
+Stable tag: 0.80
 Requires PHP: 7.4
+Requires Plugins: contact-form-7
 License: GPLv2 or later
 License URI: https://www.gnu.org/licenses/gpl-2.0.html
 
-Save every Contact Form 7 (CF7) submission and file upload to your database. Filter, read, reply and download, even when emails fail.
+Save every Contact Form 7 submission and file upload to your database, turn senders into leads and reply from WordPress, even when emails fail.
 
 == Description ==
 
-**Contact Form 7 not sending email? Your messages are still safe.**
+**Contact Form 7 does not save your form submissions. CF7 Submissions does.**
 
-Contact Form 7 is one of the most popular form plugins for WordPress, but it does not keep a copy of what your visitors send. Each submission goes out as an email, and then it is gone. If that email fails to send, bounces, lands in spam or gets deleted, the lead is lost for good.
+Out of the box, Contact Form 7 (CF7) sends each submission as an email and keeps nothing. If that email fails, bounces, lands in spam or is deleted, the message is gone for good, and so is the person who wrote it.
 
-CF7 Submissions fixes that. It saves every Contact Form 7 entry, along with any uploaded files, to your WordPress database right after the form is submitted, whether the notification email goes out or not. You can then view, filter, reply to and manage every message from your dashboard.
+CF7 Submissions stores every Contact Form 7 entry in your WordPress database the moment the form is sent, together with any uploaded files, whether the notification email goes out or not. Then it helps you act on it:
 
-No setup and no per-form settings. Activate the plugin and every CF7 form on your site starts saving its entries automatically.
+* **Read and manage** every entry in a **Submissions** list inside your dashboard.
+* **Reply** to the sender without leaving WordPress.
+* **Follow each person** as a lead, with a status, private notes and a timeline of everything that happened.
+* **Stay in control** of personal data with WordPress's export and erase tools.
 
-### Why Save Contact Form 7 Submissions?
+No account, no API key and no per-form setup. Activate it and every CF7 form on your site starts saving its entries. Your data stays on your own site.
 
-* **Email is not a backup.** Mail servers fail, SMTP gets misconfigured and spam filters hide real inquiries. A stored copy in your database is always there.
+### Why Save Contact Form 7 Submissions to the Database?
+
+* **Email is not a backup.** Mail servers fail, SMTP gets misconfigured and spam filters hide real enquiries. A copy in your database is always there.
 * **Files stay with the message.** Uploaded attachments are kept next to the entry they belong to, not buried in an inbox.
-* **One shared inbox for your admins.** Every administrator sees the same list of entries, with clear read and unread status, so no message is answered twice or missed.
-* **Your data stays on your site.** Entries are stored in your own WordPress database. Submissions are never sent to another server, and no account or API key is needed. See External Services below for the two optional feedback forms.
+* **One shared inbox for your team.** Every administrator sees the same entries, with clear read and unread status, so no message is answered twice or missed.
+* **Your data stays on your site.** Entries are stored in your own WordPress database and are never sent to another server. See External Services below for the two optional feedback forms.
 
 ### How It Works
 
 1. Install and activate Contact Form 7 and CF7 Submissions.
 2. Visitors fill in your forms exactly as before. Contact Form 7 keeps sending its emails as usual.
 3. Each submission, including its uploaded files, is saved to your database.
-4. Open **Contact > Submissions** to read, filter, reply to, download and delete entries.
+4. Open **Submissions** in the admin menu to read, filter, reply to, download and delete entries, or open **Submissions → Leads** to follow up with each sender.
 
 ### Key Features
 
+#### Store Contact Form 7 Entries
+
 **Automatic Contact Form 7 Database Storage**
-Every submission from every CF7 form is saved to dedicated database tables. Entries are stored even when Contact Form 7 fails to send the notification email. Nothing to configure.
+Every submission from every CF7 form is saved to dedicated database tables, even when Contact Form 7 fails to send the notification email. Spam that Contact Form 7 or its spam protection flags is not saved.
 
 **Works With Every Field Type**
 Text, email, phone, textarea, number, date, dropdown, checkbox, radio and file fields are all saved. Fields with several selected options, such as checkboxes and multi-select dropdowns, are saved as a comma-separated list.
@@ -46,38 +54,71 @@ Text, email, phone, textarea, number, date, dropdown, checkbox, radio and file f
 **File Upload Storage and Secure Download**
 Files uploaded through your forms are copied to a protected folder and linked to their submission. Fields that accept several files are supported, and files with the same name are renamed so nothing is overwritten. Each entry shows the file name, type and size, with a download link that only administrators can use.
 
+#### Manage Submissions
+
 **All Entries in Your Dashboard**
-Find the **Submissions** page under the **Contact** menu. The list shows the submission ID, who sent it, the form, the page it came from and the date and time, with sortable columns and pagination.
+Find the **Submissions** menu in the admin sidebar, right below **Contact**. The list shows the submission ID, who sent it, the form, the page it came from and the date and time, with sortable columns and pagination.
 
 **Submission Counts on the Contact Forms Screen**
 The Contact Forms list gets a **Submissions** column that shows how many entries each form has received. Click the count to see only that form's entries.
 
 **Filter Submissions**
-Narrow the list with the **form**, **container page**, **user** and **status** (read or unread) dropdowns, or click a form, page or user name in the list to filter by it. All entries from visitors who were not logged in are grouped under **Guest Users**.
+Narrow the list with the **form**, **container page**, **user** and **status** (read or unread) dropdowns, or click a form, page or user name in the list to filter by it. Entries from visitors who were not logged in are grouped under **Guest Users**.
 
 **Detailed Submission View**
-Open an entry to see every field and value, the uploaded files, and its details: submission ID, form name, the page it was sent from, the user (or Guest), IP address and date and time. Use the **Older Submission** and **Newer Submission** buttons to move through entries without going back to the list.
+Open an entry to see every field and value, the uploaded files, and its details: submission ID, form name, the page it was sent from, the user (or Guest), IP address and date and time. Use **Older Submission** and **Newer Submission** to move through entries without going back to the list.
 
-**Read and Unread Status**
-New entries are highlighted in the list. Opening an entry marks it as read automatically, and you can mark it unread again to come back to it later.
+**Read and Unread Status, With a Count in the Menu**
+New entries are highlighted. Opening an entry marks it as read, and you can mark it unread again to come back to it. The **Submissions** menu shows how many unread entries are waiting, so a new message is noticed on any admin screen.
 
-**Unread Count in the Menu**
-The **Submissions** menu item shows how many unread entries are waiting, so a new message is noticed on any admin screen.
+**Bulk Actions and Clean Deletion**
+Mark many entries as read or unread, or delete them in one go. Deleting a submission also removes its stored data and attached files, after a confirmation prompt, so nothing is left behind on your server.
+
+#### Reply to the Sender
 
 **Reply From WordPress**
-Answer a submitter right from the entry screen. CF7 Submissions finds the email addresses entered in the form and lets you pick one or more recipients, then write a subject and message and send it through WordPress. No copy and paste into an email client.
+Answer a submitter from the entry screen or from their lead. CF7 Submissions finds the email addresses entered in the form and lets you pick the recipient, then write a subject and message and send it through WordPress. No copy and paste into an email client.
 
-**Bulk Actions**
-Select many entries and mark them as read, mark them as unread or delete them in one go.
+**Replies Use Your Form's Sender Settings**
+Replies are sent from the name and address set in the form's **Mail** tab in Contact Form 7, and the recipient is listed by the sender's name. If the form has no usable sender, WordPress's default is used.
 
-**Clean Deletion**
-Delete one entry from its screen or many from the list. Deleting a submission also removes its stored data and attached files, after a confirmation prompt, so nothing is left behind on your server.
+#### Leads: One Record Per Person
+
+**Every Sender, Once**
+Every submission that has an email address is added to **Submissions → Leads**: one lead per address, with name, phone and company filled in from the form. A second message from the same person updates their lead instead of creating a duplicate.
+
+**Status, Notes and a Timeline**
+Mark each lead **Needs reply**, **Replied**, **Closed** or **Spam**. Keep private notes (note, call, meeting or email) that you can edit and delete. A timeline shows every submission, reply and status change in order.
+
+**Find and Act on Leads**
+Search the list, filter it by form, change the status of many leads at once, block an address, or export the list as a CSV file that opens safely in Excel.
+
+**Turn Existing Submissions Into Leads**
+A one-time build creates leads from the submissions you have already saved. You choose what status they start with, it runs with a progress bar, and what your submissions contain is never changed or deleted.
+
+**Choose the Email Field, Per Form**
+In the Contact Form 7 form editor, the **Leads** tab lets you pick the field that holds the sender's address, or turn leads off for that form. By default the plugin finds it for you.
+
+**Block an Address**
+Block a lead's email address from one lead or in bulk. Replies from the plugin are refused for a blocked address.
+
+#### Privacy and Control
+
+**Privacy Tools**
+Leads, notes and submissions are included in WordPress's **Export Personal Data** and **Erase Personal Data** tools. Erasing a person removes their lead and, unless you turn that off in **Submissions → Settings**, their submissions too. A submission that only mentions the address in someone else's entry is left alone.
+
+**Keep Activity Only as Long as You Need**
+Delete a lead's activity (status changes, replies, blocking) automatically after a number of days, in **Submissions → Settings → Privacy**. Notes, leads and submissions are never deleted by it, and it is off by default.
+
+**Roles and Permissions**
+Administrators can do everything. To give another role access, add the capabilities `cf7sub_view_leads`, `cf7sub_manage_leads`, `cf7sub_delete_leads`, `cf7sub_export_leads` or `cf7sub_manage_settings` to it.
 
 **Lightweight and Secure**
-Built only for Contact Form 7. Every admin action is checked with a nonce and is limited to administrators, uploaded files are kept in a folder that blocks direct access on Apache servers, and downloads go through a guarded handler. Translation ready.
+Built only for Contact Form 7. Every admin action is checked with a nonce and limited to administrators (or to roles you give the plugin's capabilities). Uploaded files are kept in a folder that blocks direct access on Apache servers, and downloads go through a guarded handler. No scripts or styles are loaded on the pages that show your forms (the plugin only adds two hidden fields to each form), and it is translation ready.
 
-**For Developers**
-Hook into storage and the admin screens with `cf7sub_submission_stored` and `cf7sub_list_before`. Override the list and single views by copying them to `<your-theme>/cf7-submissions/`. Return `true` from the `cf7-submissions_delete_data_on_uninstall` filter to remove all tables and files when the plugin is deleted.
+#### For Developers
+
+Hook into storage and the admin screens with `cf7sub_submission_stored` and `cf7sub_list_before`. Work with leads through `cf7sub_lead_created`, `cf7sub_lead_updated`, `cf7sub_lead_deleted`, `cf7sub_event_logged` and the filters `cf7sub_lead_field_map`, `cf7sub_lead_before_save`, `cf7sub_lead_statuses`, `cf7sub_leads_list_columns` and `cf7sub_leads_bulk_actions`. Override the list and single views by copying them to `<your-theme>/cf7-submissions/`. Return `true` from the `cf7-submissions_delete_data_on_uninstall` filter to remove all tables and files when the plugin is deleted.
 
 ### What Gets Saved With Each Submission
 
@@ -88,6 +129,8 @@ Hook into storage and the admin screens with `cf7sub_submission_stored` and `cf7
 * The logged-in user, or Guest for visitors
 * The visitor's IP address
 * The date and time of the submission
+
+For each sender who gave an email address, a lead is also kept: the address, name, phone, company, status, your notes and an activity timeline. Your own notes are stored on your site and nowhere else.
 
 Because entries can include personal data, remember to mention it in your site's privacy policy.
 
@@ -135,15 +178,31 @@ Speed up the pages that hold your forms. ThumbPress compresses images, converts 
 
 == Installation ==
 
-1. Upload `cf7-submissions` to the `/wp-content/plugins/` directory
-2. Activate the plugin through the 'Plugins' menu in WordPress
-3. Find the `Submissions` submenu under `Contact` menu of Contact Form 7
+1. Install and activate [Contact Form 7](https://wordpress.org/plugins/contact-form-7/) if you have not already.
+2. In **Plugins → Add New**, search for **CF7 Submissions**, then click **Install Now** and **Activate**. You can also upload the `cf7-submissions` folder to `/wp-content/plugins/` and activate it from the **Plugins** menu.
+3. Open the new **Submissions** menu in the admin sidebar, right below **Contact**. Entries from your forms appear here as soon as they are sent.
 
 == Frequently Asked Questions ==
 
+= Where does Contact Form 7 save form submissions? =
+
+By default it does not. Contact Form 7 sends each submission as an email and keeps no copy. CF7 Submissions saves a copy of every entry, and its uploaded files, in your WordPress database so you can read it later in **Submissions**.
+
+= How do I save Contact Form 7 submissions to the database? =
+
+Install and activate CF7 Submissions next to Contact Form 7. Every form on your site starts saving its entries straight away, with nothing to set up. Open **Submissions** in the admin menu to see them.
+
 = How does it work? =
 
-CF7 Submissions seamlessly stores all form submissions and associated files from Contact Form 7 in your WordPress database, eliminating the risk of losing important data. It provides a user-friendly dashboard interface where you can easily manage and organize submissions, including marking them as read/unread and deleting unwanted entries.
+CF7 Submissions hooks into Contact Form 7 when a form is sent and writes the entry and its files to its own database tables. Your visitors and Contact Form 7's emails are not affected. In your dashboard you can read, filter, reply to, download and delete entries, and follow each sender as a lead.
+
+= Is it an alternative to Flamingo or CFDB7? =
+
+It does the same basic job, keeping Contact Form 7 entries in your database, and adds replies from WordPress, leads with notes and a timeline, and privacy tools. It does not import entries saved by other plugins yet, so older entries stay where they are.
+
+= Is it a CRM? =
+
+No. It keeps one record per sender with a status, private notes and a timeline, which is enough to follow up on enquiries. It does not send campaigns or manage deals.
 
 = Does it work with other contact form plugins? =
 
@@ -163,11 +222,11 @@ If you delete a submission, all input data along with the attachment files will 
 
 = Do I need to set anything up for each form? =
 
-No. Once activated, CF7 Submissions saves entries from all your Contact Form 7 forms automatically. There are no settings to configure.
+No. Once activated, CF7 Submissions saves entries from all your Contact Form 7 forms automatically. The only optional setting per form is the **Leads** tab in the form editor, to choose which field holds the sender's email or to turn leads off for that form.
 
 = Where can I find the saved submissions? =
 
-Go to **Contact > Submissions** in your WordPress dashboard. You can also click the count in the **Submissions** column on the Contact Forms list to see the entries of a single form.
+Go to **Submissions** in your WordPress dashboard. You can also click the count in the **Submissions** column on the Contact Forms list to see the entries of a single form.
 
 = Will it save submissions that were sent before I installed the plugin? =
 
@@ -187,7 +246,7 @@ No. Contact Form 7 keeps sending its emails exactly as before. CF7 Submissions o
 
 = Who can see the submissions? =
 
-Only users who can manage site options, which by default means Administrators.
+Only users who can manage site options, which by default means Administrators. The leads screens and settings can also be opened up to other roles by giving them the plugin's capabilities (see **Roles and Permissions**).
 
 = Are uploaded files safe? =
 
@@ -199,11 +258,27 @@ All form field values, uploaded files, the form, the page it was submitted from,
 
 = Can I export submissions to CSV or Excel? =
 
-Not at the moment. Submissions can be viewed, filtered, replied to and deleted from the dashboard.
+You can export the **Leads** list as a CSV file from **Submissions → Leads**. It contains the leads on screen (the status, form and search you have chosen) and opens safely in Excel. Submissions themselves cannot be exported yet. They can be viewed, filtered, replied to and deleted from the dashboard.
 
 = What happens to my data if I uninstall the plugin? =
 
-Your saved submissions and uploaded files are kept in the database and in the uploads folder, so you do not lose them by accident. Delete the submissions from the dashboard before uninstalling if you want them removed, or let a developer return `true` from the `cf7-submissions_delete_data_on_uninstall` filter to remove everything on deletion.
+Your saved submissions and uploaded files are kept in the database and in the uploads folder, so you do not lose them by accident. To remove everything when the plugin is deleted, turn on **When the plugin is deleted** in **Submissions → Settings** (it is off by default), or let a developer return `true` from the `cf7-submissions_delete_data_on_uninstall` filter.
+
+= What are leads, and do I have to use them? =
+
+A lead is one person, identified by email address, with all their submissions, your notes and a timeline in one place. They are created automatically when a submission has an email address. You can turn leads off for a single form in its **Leads** tab. Your submissions list works exactly as before.
+
+= Can I reply to a sender from WordPress? =
+
+Yes. Use the **Contact Sender** box on a submission or on a lead. The email is sent from the name and address in the form's **Mail** tab, and a reply from a lead marks it **Replied**.
+
+= What happens to a lead if I delete it? =
+
+The lead, its notes and its timeline are deleted. The submissions it came from are kept, and a later message from the same address starts a new lead.
+
+= Does it slow down my site? =
+
+It adds a few database writes when a form is submitted. No scripts or styles are loaded on the front end; the only addition to a form is two hidden fields.
 
 = Is CF7 Submissions free? =
 
@@ -211,12 +286,54 @@ Yes. All features listed on this page are free.
 
 == Screenshots ==
 
-1. Submissions list with form, container, user and status filters, unread highlighting and bulk actions
-2. Single submission with form data, uploaded files, submission details and the reply box
-3. Reply to the sender from WordPress, with recipients picked from the submitted email addresses
-4. Submissions count column on the Contact Forms list, linking to each form's entries
+1. Leads list with status filters, form filter, search and CSV export
+2. Lead screen with the profile, status, email status and linked submissions
+3. Reply to a lead from WordPress, add notes and calls, and follow the activity timeline
+4. Submissions list with the lead each entry belongs to, unread highlighting and bulk actions
+5. Single submission with form data, submission details and the reply box
+6. Settings: choose which form field holds the sender's email, per form
+7. Submissions count column on the Contact Forms list, linking to each form's entries
 
 == Changelog ==
+
+= v0.80 — 2026-12-03 =
+
+NEW:
+
+- **Leads.** Every submission with an email address is linked to a lead, one per person. The new Leads screen lists them with status filters (Needs reply, Replied, Closed, Spam), a form filter, search, sorting and CSV export
+- **Lead screen** with an editable profile (name, phone, company, job title), the person's submissions, notes, calls and meetings, and an activity timeline
+- **Reply from the lead screen.** Replies are sent from the form's own From address, logged on the timeline, and move the lead to Replied
+- **Block an email address** so replies to it are refused. Unblock restores its earlier state
+- **Build leads from existing submissions** from the Leads screen, with progress shown while it runs. Choose how old submissions start: all needing a reply, only recent ones, or all closed. Statuses are locked while it runs
+- **Bulk actions** on Leads: change status, block or unblock an email, delete
+- **Lead column on the Submissions list**, and the lead's name on a submission links to its screen
+- **Submissions has its own top-level menu**, with Submissions, Leads and Settings
+- **Settings** with General, Forms, Privacy and Tools tabs. Forms shows which field holds the sender's email for each form, with a link to change it in the form editor's new Leads tab
+- **Privacy:** leads and their notes are covered by the WordPress personal-data exporter and eraser, and activity older than a chosen number of days can be deleted automatically. Notes, leads and submissions are never deleted by this
+- **Roles:** new capabilities `cf7sub_view_leads`, `cf7sub_manage_leads`, `cf7sub_delete_leads`, `cf7sub_export_leads` and `cf7sub_manage_settings`. Administrators have them all with no role changes written to your database
+
+FIXES:
+
+- **Submission counts were blank on the Contact Forms list** with current WordPress
+- **A forged user ID could be posted with a form.** The hidden user ID is now signed, and an unsigned value is saved as a guest
+- **Replies were not always sent from the form's From address**, and the recipient was not named. A site title with square brackets no longer breaks it
+- Reply recipients are limited to the email addresses the submission contains
+- The reply form always shows the outcome, in green when sent and red when not, even when the server sends back something unexpected
+- The database now has an index on the field and file tables, so deleting and opening a submission stays fast on large sites
+- Leads screen stays fast on large sites: sorted pages past page 50 are loaded with a cursor instead of an offset
+
+IMPROVEMENTS:
+
+- The Leads list uses one index for sorting, with no full sort on a site with hundreds of thousands of leads
+- The submission screen and the lead screen share one reply box
+- Admin screens can be overridden from a theme, in `<theme>/cf7-submissions/leads/single.php` and the like
+
+FOR DEVELOPERS:
+
+- New filters: `cf7sub_lead_field_map`, `cf7sub_lead_before_save`, `cf7sub_leads_list_columns`, `cf7sub_leads_column_value`, `cf7sub_leads_bulk_actions`, `cf7sub_erase_submissions`
+- New actions: `cf7sub_lead_created`, `cf7sub_lead_updated`, `cf7sub_lead_deleted`, `cf7sub_leads_bulk_action`, `cf7sub_event_logged`
+- Helper functions `cf7sub_user_can()`, `cf7sub_sign_user_id()` and `cf7sub_verify_user_id()`
+- Database version 1.4.0. The upgrade adds the lead tables and indexes on the next admin visit
 
 = v0.50 — 2026-12-01 =
 
@@ -319,6 +436,9 @@ FOR DEVELOPERS:
 - Initial release
 
 == Upgrade Notice ==
+
+= 0.80 =
+Adds Leads and a database upgrade that runs on your next admin visit. Saved submissions and files are kept. Back up your site before updating.
 
 = 0.50 =
 Internal rewrite. Saved submissions and files are kept. Back up your site before updating. Developers: the `cf7sub_get_posts` filter was renamed `cf7-submissions_get_posts`.

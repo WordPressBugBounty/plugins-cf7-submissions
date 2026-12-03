@@ -5,7 +5,7 @@
  * Author: Codexpert, Inc
  * Author URI: https://codexpert.io
  * Description: Securely Store and Manage Contact Form 7 Submissions Hassle-Free
- * Version: 0.50
+ * Version: 0.80
  * Requires at least: 6.0
  * Tested up to: 7.0
  * Requires PHP: 7.4
@@ -33,7 +33,7 @@ namespace CF7_Submissions;
 defined( 'ABSPATH' ) || exit;
 
 define( 'CF7_SUBMISSIONS_FILE', __FILE__ );
-define( 'CF7_SUBMISSIONS_VERSION', '0.50' );
+define( 'CF7_SUBMISSIONS_VERSION', '0.80' );
 
 /**
  * Schema version, bumped only when the database structure changes.
@@ -41,7 +41,7 @@ define( 'CF7_SUBMISSIONS_VERSION', '0.50' );
  * Kept separate from CF7_SUBMISSIONS_VERSION so a routine release does not re-run the
  * installer against every existing site.
  */
-define( 'CF7_SUBMISSIONS_DB_VERSION', '1.0.1' );
+define( 'CF7_SUBMISSIONS_DB_VERSION', '1.4.0' );
 
 define( 'CF7_SUBMISSIONS_PLUGIN_DIR', plugin_dir_path( CF7_SUBMISSIONS_FILE ) );
 define( 'CF7_SUBMISSIONS_PLUGIN_URL', plugin_dir_url( CF7_SUBMISSIONS_FILE ) );

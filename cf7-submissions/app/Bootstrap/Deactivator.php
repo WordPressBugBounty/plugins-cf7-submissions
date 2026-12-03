@@ -31,7 +31,7 @@ class Deactivator {
 	 *
 	 * @var string[]
 	 */
-	private $cron_hooks = array( 'codexpert-daily', 'cf7-submissions_db_upgrade' );
+	private $cron_hooks = array( 'codexpert-daily', 'cf7-submissions_db_upgrade', 'cf7-submissions_backfill', 'cf7-submissions_purge_events' );
 
 	/**
 	 * Clears the scheduled events listed in $cron_hooks.

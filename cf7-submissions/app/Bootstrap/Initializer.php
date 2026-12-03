@@ -3,6 +3,12 @@ namespace CF7_Submissions\Bootstrap;
 
 defined( 'ABSPATH' ) || exit;
 
+use CF7_Submissions\Helpers\Caps;
+use CF7_Submissions\Leads\Backfill;
+use CF7_Submissions\Leads\Retention;
+use CF7_Submissions\Privacy\Eraser;
+use CF7_Submissions\Privacy\Exporter;
+
 /**
  * Boots the plugin's controllers for the current request context.
  */
@@ -16,6 +22,9 @@ class Initializer {
 	private $admin_controllers = array(
 		\CF7_Submissions\Controllers\Admin\Init::class,
 		\CF7_Submissions\Controllers\Admin\Menu::class,
+		\CF7_Submissions\Controllers\Admin\Leads::class,
+		\CF7_Submissions\Controllers\Admin\Form_Panel::class,
+		\CF7_Submissions\Controllers\Admin\Settings::class,
 		\CF7_Submissions\Controllers\Admin\Submission::class,
 		\CF7_Submissions\Controllers\Admin\Table::class,
 		\CF7_Submissions\Controllers\Admin\Contact::class,
@@ -46,10 +55,18 @@ class Initializer {
 	public static function initialize() {
 		$initializer = new self();
 
+		Caps::register();
+
 		add_action( 'init', array( $initializer, 'load_textdomain' ) );
 		add_action( 'admin_init', array( Installer::class, 'maybe_upgrade' ) );
 		add_action( 'init', array( Installer::class, 'schedule_upgrade' ) );
 		add_action( Installer::UPGRADE_HOOK, array( Installer::class, 'maybe_upgrade' ) );
+		add_action( Backfill::HOOK, array( Backfill::class, 'cron' ) );
+		// Admin only: reading an option that was never saved costs a query on every request, and the job is set up when the period is saved.
+		add_action( 'admin_init', array( Retention::class, 'schedule' ) );
+		add_action( Retention::HOOK, array( Retention::class, 'cron' ) );
+		add_filter( 'wp_privacy_personal_data_exporters', array( Exporter::class, 'register' ) );
+		add_filter( 'wp_privacy_personal_data_erasers', array( Eraser::class, 'register' ) );
 
 		// Common controllers load first, so the context controllers can rely on what they register.
 		$initializer->load_common_controllers();

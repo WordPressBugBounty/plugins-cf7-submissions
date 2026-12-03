@@ -49,14 +49,18 @@ class Utility {
 		/**
 		 * Filters the theme directory searched for template overrides.
 		 *
-		 * A theme overrides `views/submissions/single.php` by providing `cf7-submissions/single.php`.
+		 * A theme overrides `views/submissions/single.php` by providing `cf7-submissions/single.php`
+		 * (the `submissions/` folder is left out, as it always was) and any other view by its
+		 * path below `views/`, for example `cf7-submissions/leads/single.php` or
+		 * `cf7-submissions/partials/reply-box.php`. Two views named `single.php` no longer
+		 * replace each other.
 		 *
 		 * @param string $dir      Directory, with trailing slash.
 		 * @param string $template Template path relative to the views directory.
 		 * @param array  $args     Variables passed to the template.
 		 */
 		$override_dir = apply_filters( 'cf7sub_template_overwrite_dir', get_stylesheet_directory() . '/cf7-submissions/', $template, $args );
-		$override     = trailingslashit( $override_dir ) . basename( $template );
+		$override     = trailingslashit( $override_dir ) . ( 0 === strpos( $template, 'submissions/' ) ? basename( $template ) : $template );
 
 		if ( file_exists( $override ) ) {
 			$path = $override;
@@ -76,6 +80,20 @@ class Utility {
 		include $path;
 
 		return ob_get_clean();
+	}
+
+	/**
+	 * An array a filter returned, or the fallback when a callback returned something else.
+	 *
+	 * Takes the value as mixed on purpose: a third-party callback can return anything, and a
+	 * list of columns or actions must stay a list.
+	 *
+	 * @param mixed $value    What the filter returned.
+	 * @param array $fallback What it was given.
+	 * @return array
+	 */
+	public static function array_or( $value, array $fallback ) {
+		return is_array( $value ) ? $value : $fallback;
 	}
 
 	/**
